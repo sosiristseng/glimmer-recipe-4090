@@ -1,0 +1,4 @@
+models/
+.env
+.env.*
+!.env.example

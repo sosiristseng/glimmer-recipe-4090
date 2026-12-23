@@ -1,0 +1,106 @@
+services:
+  model-download:
+    build:
+      context: .
+      dockerfile: Dockerfile.hf
+    image: muse-glimmer-hf-downloader:latest
+    container_name: muse-glimmer-model-download
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    command:
+      - "download"
+      - "${REPO}"
+      - "${MODEL}"
+      - "${DRAFT}"
+      - "${MMPROJ}"
+      - "--local-dir"
+      - "/models"
+    volumes:
+      - ./models:/models
+    restart: "no"
+
+  muse-glimmer:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda13
+    container_name: muse-glimmer-llama-server
+    restart: unless-stopped
+    depends_on:
+      model-download:
+        condition: service_completed_successfully
+    shm_size: 32g
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    ports:
+      # Listen on all host interfaces for LAN access.
+      - "0.0.0.0:8080:8080"
+    volumes:
+      - ./models:/models:ro
+    command:
+    # Server options: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+      - "--model"
+      - "/models/${MODEL}"
+      - "--spec-draft-model"
+      - "/models/${DRAFT}"
+      - "--spec-type"
+      - "draft-dflash"
+      - "--mmproj"
+      - "/models/${MMPROJ}"
+      - "--no-mmproj-offload"
+      - "--spec-draft-n-max"
+      - "15"
+      - "-ngld"
+      - "999"
+      - "-ngl"
+      - "999"
+      - "-fa"
+      - "on"
+      - "-c"
+      - "${KV_POOL:-524288}"
+      - "--fit"
+      - "off"
+      - "-b"
+      - "2048"
+      - "-ub"
+      - "512"
+      - "--jinja"
+      - "--parallel"
+      - "${SLOTS:-2}"
+      - "--kv-unified"
+      - "--kv-unified-per-slot"
+      - "${CONTEXT:-524288}"
+      - "--no-ui"
+      # Q8_0 KV cache for both the target and the DFlash draft model.
+      - "--cache-type-k"
+      - "q8_0"
+      - "--cache-type-v"
+      - "q8_0"
+      - "--spec-draft-type-k"
+      - "q8_0"
+      - "--spec-draft-type-v"
+      - "q8_0"
+      - "--temp"
+      - "1.0"
+      - "--top-p"
+      - "0.95"
+      - "--top-k"
+      - "64"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8080"
+      - "--alias"
+      - "muse-glimmer-1.5"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 12
+      # Model download and loading can take a while on the first run.
+      start_period: 1h
