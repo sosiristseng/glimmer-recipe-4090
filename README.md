@@ -43,9 +43,9 @@ Variables are read from `.env`, with fallback defaults in `docker-compose.yml`:
 | `MODEL` | `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf` | — | Target model GGUF |
 | `DRAFT` | `dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf` | — | DFlash draft model GGUF |
 | `MMPROJ` | `mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf` | — | Vision projector GGUF |
-| `KV_POOL` | unset | `524288` | Shared unified KV cache pool (`-c`) |
-| `CONTEXT` | `780288` | `524288` | Per-slot context cap (`--kv-unified-per-slot`) |
-| `SLOTS` | unset | `2` | Parallel slots (`--parallel`) |
+| `KV_POOL` | `1048576` | `524288` | Shared unified KV cache pool (`-c`) |
+| `CONTEXT` | `393216` | `524288` | Per-slot context cap (`--kv-unified-per-slot`) |
+| `SLOTS` | `4` | `2` | Parallel slots (`--parallel`) |
 
 > Note: Set `KV_POOL` at least as large as `CONTEXT` if you want a slot to use
 > the full `CONTEXT` value; otherwise it is bounded by `-c` (`KV_POOL`).
@@ -62,10 +62,12 @@ Variables are read from `.env`, with fallback defaults in `docker-compose.yml`:
   `--fit off`, `-b 2048`, `-ub 512`, and `shm_size: 32g`.
 - **Chat & sampling:** `--jinja` chat templating enabled; defaults set to
   temperature `1.0`, top-p `0.95`, and top-k `64`.
-- **Tested RTX 4090 4-slot config:** `KV_POOL=1152000`, `CONTEXT=393216`,
-  `SLOTS=4` runs with `23,538 MiB` used (~`595 MiB` free) on a 24 GB RTX 4090.
-  Startup logs note that `1152000` exceeds the model's `1048576` training
-  context, though each slot is capped to `393216`.
+- **4-slot RTX 4090 tuning:** `.env.example` sets `KV_POOL=1048576`
+  (matching the model's training context limit), `CONTEXT=393216`, and
+  `SLOTS=4`. A slightly larger pool (`KV_POOL=1152000`, `CONTEXT=393216`,
+  `SLOTS=4`) was also observed running at `23,538 MiB` used (~`595 MiB` free)
+  on a 24 GB RTX 4090, though startup logs warn when `KV_POOL` exceeds
+  `1048576`.
 
 ## Common commands
 
