@@ -67,7 +67,6 @@ services:
       - "--kv-unified"
       - "--kv-unified-per-slot"
       - "${CONTEXT:-524288}"
-      - "--no-ui"
       # Q8_0 KV cache for both the target and the DFlash draft model.
       - "--cache-type-k"
       - "q8_0"
