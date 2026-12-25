@@ -1,2 +1,0 @@
-  nvidia-smi used/free: 1 MiB, 24131 MiB
-  vram_peak_mib=23618 (23.06 GiB)

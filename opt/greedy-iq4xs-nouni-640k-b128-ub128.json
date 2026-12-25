@@ -1,0 +1,59 @@
+{
+  "median_tps": 135.93,
+  "results": [
+    {
+      "prompt": 0,
+      "tokens": 384,
+      "tps": 128.07,
+      "pred_ms": 2990.5,
+      "draft_n": 858,
+      "draft_acc": 260,
+      "text": "We need to write Python implementation of LRU cache with O(1) get and put, with docstrings and tests.\n\nProbably user wants code. Provide implementation. Should be thorough. Use OrderedDict or custom doubly linked list + hash map. Best to implement custom doubly linked list to demonstrate O(1). Or use OrderedDict which is simpler and still O(1). Probably provide both? Better provide clean implementation using OrderedDict? But many tutorials want doubly linked list.\n\nRequirement: O(1) get and put, with docstrings and tests.\n\nWe should provide a complete Python file, maybe with class LRUCache.\n\nInclude __init__, get, put, maybe __repr__, __len__, __contains__, clear, etc.\n\nAdd docstrings: module docstring, class docstring, method docstrings.\n\nAdd tests: using unittest or pytest. Provide tests at bottom under if __name__ == \"__main__\": unittest.main()\n\nShould be well-structured.\n\nProbably also discuss capacity validation.\n\nEdge cases: capacity 0? Negative? Raise ValueError.\n\nget returns -1 if not present? Or None? Common LeetCode spec returns -1. But more Pythonic returns None. Need decide. Could document. Many implementations return -1. Let's think: Better to return None? Or -1 to match LeetCode? The prompt doesn't specify. Safer to follow common convention: return -1 if key not found? Or maybe return None and document. Could support sentinel? Let's choose -1? Hmm.\n\nIn Pythonic cache, returning None is ambiguous if value is None. But many do that. LeetCode style is -1.\n\nWe could implement get returning -1 if missing, document clearly. Or we could implement get returning None? Let's search mental: typical interview expects -1.\n\nAlternatively, we could implement get with default parameter? Like get(key, default=-1)."
+    },
+    {
+      "prompt": 1,
+      "tokens": 384,
+      "tps": 125.33,
+      "pred_ms": 3056.0,
+      "draft_n": 879,
+      "draft_acc": 257,
+      "text": "We need to explain, step by step, how TCP congestion control works, including slow start and fast recovery.\n\nWe need to produce explanation. Probably user wants detailed explanation. Should be step by step. Include slow start and fast recovery. Possibly also include congestion avoidance, AIMD, cwnd, ssthresh, RTT, ACK, duplicate ACKs, triple duplicate ACK, loss detection, timeout, etc.\n\nProbably need to be pedagogical. Possibly include diagrams? Textual.\n\nShould we consider modern TCP variants? Reno, Cubic, BBR? Probably focus on classic TCP Reno / Tahoe? Slow start and fast recovery are Reno features. Fast retransmit also.\n\nExplain step by step.\n\nStructure:\n\n- Problem: congestion collapse, why needed.\n- Core idea: sender maintains congestion window cwnd, limits unacked data.\n- Also receiver window rwnd.\n- Effective window = min(cwnd, rwnd)\n- Feedback: ACKs as clock.\n- States: Slow Start, Congestion Avoidance, Fast Recovery (after triple dup ACK), Timeout -> slow start again.\n\nExplain slow start:\n- Initial cwnd = 1 MSS (or IW10 modern)\n- Each ACK: cwnd += 1 MSS (exponential growth per RTT)\n- Double each RTT.\n- Until cwnd reaches ssthresh or loss detected.\n- ssthresh initially large / infinite.\n- Why \"slow\"? Actually exponential but from small.\n\nExplain congestion avoidance:\n- After ssthresh, linear increase: cwnd += 1/cwnd per ACK => +1 MSS per RTT.\n- AIMD: Additive Increase, Multiplicative Decrease.\n- On loss: ...\n\nExplain loss detection:\n- Two types: timeout, triple duplicate ACK.\n- Timeout: severe, cwnd=1, ssthresh = cwnd/2, go to slow start.\n- Triple dup ACK: fast retransmit"
+    },
+    {
+      "prompt": 2,
+      "tokens": 384,
+      "tps": 145.12,
+      "pred_ms": 2639.2,
+      "draft_n": 747,
+      "draft_acc": 274,
+      "text": "We need to write a short story about 600 words about a lighthouse keeper who finds a message in a bottle.\n\nWe need to produce about 600 words. Probably aim for 550-650 words. Should be short story. Probably need to count roughly? The user says about 600 words. We should aim close. Probably 600 +/- 50 is okay. Need to ensure quality.\n\nWe should write story. Probably first person? Third person? Lighthouse keeper. Finds message in a bottle.\n\nWe need to think about structure: opening, setting, character, discovery, message content, twist, resolution.\n\nMake it evocative. Probably about 600 words. Let's draft ~600 words and count approximately.\n\nWe need to be careful: The assistant should just write story. Probably no meta commentary? Could have title. Title counts? Probably not critical. Better to just give story.\n\nWe should aim for word count. Let's draft and count manually approximate.\n\nLet's write draft:\n\nTitle: The Bottle from Gull Rock\n\nParagraph 1: Elias Thorne had kept the light at Gull Rock for thirty-one years... etc.\n\nWe need to count words. Let's attempt to write ~600 words and then count roughly using mental? We can attempt to write and then estimate. Better to write about 12 paragraphs of ~50 words each = 600.\n\nLet's draft carefully, then count words in analysis? We can attempt to count after drafting by segmenting.\n\nWe need to produce final answer. Probably evaluator will check word count roughly? Might be automated? Possibly human? Safer to be close to 600. Let's aim for 590-610.\n\nLet's draft story in mind, then count.\n\nDraft attempt:\n\n\"Elias Thorne had kept the light at Gull Rock for thirty-one years, and in that time he had learned to distrust the sea's generosity. It gave, but it always took something"
+    },
+    {
+      "prompt": 3,
+      "tokens": 384,
+      "tps": 108.88,
+      "pred_ms": 3517.8,
+      "draft_n": 1005,
+      "draft_acc": 238,
+      "text": "We need to compare B-trees and LSM-trees for a write-heavy database workload. Use a table and give a recommendation.\n\nWe need to produce answer. Probably need to be thorough. Use table. Give recommendation.\n\nProbably user expects simple answer? Might be test? Possibly need to consider nuances.\n\nWe should discuss B-trees: in-place updates, random I/O, page splits, B+ tree typical. LSM-trees: log-structured merge, write-ahead log, memtable, SSTables, compaction.\n\nWrite-heavy workload: LSM better for throughput, sequential writes, etc. B-tree better for read performance, point lookups, range scans, predictable latency, less write amplification? Actually LSM has write amplification due to compaction, but still better for writes? Need discuss.\n\nDimensions: Write throughput, Write amplification, Read latency, Range scan, Space amplification, Update pattern, Delete handling, Compaction / maintenance, Complexity, Durability, Memory usage, etc.\n\nRecommendation: For write-heavy, LSM-trees generally preferred (RocksDB, Cassandra, LevelDB, etc). Unless need strong read consistency, low latency reads, range queries, secondary indexes, etc. Hybrid?\n\nProbably provide table with rows: Aspect, B-tree, LSM-tree.\n\nThen recommendation: Choose LSM if ingest >> reads, append-heavy, can tolerate eventual? etc. Choose B-tree if read-heavy mixed, need predictable p99, range scans, etc.\n\nPossibly mention modern B-trees with WAL, etc. But still random.\n\nAlso mention write-heavy: LSM converts random writes to sequential writes, batching in memory.\n\nDiscuss tradeoffs: LSM read amplification, need bloom filters, caching. Compaction background CPU/IO.\n\nB-tree: in-place, fragmentation, page splits cause random IO, lock contention, but reads O(log n) single disk access, stable.\n\nAlso discuss"
+    },
+    {
+      "prompt": 4,
+      "tokens": 384,
+      "tps": 143.79,
+      "pred_ms": 2663.6,
+      "draft_n": 760,
+      "draft_acc": 273,
+      "text": "We need to write a bash script that backs up a directory to a timestamped tar.gz and keeps only the last 7 backups.\n\nProbably user wants script. Provide script. Should be robust. Possibly ask? Probably just provide script.\n\nWe should consider best practices: set -euo pipefail, variables SOURCE_DIR, BACKUP_DIR, RETENTION=7, timestamp format YYYY-MM-DD_HH-MM-SS, tar -czf, cleanup old backups using ls -t or find sort.\n\nNeed to handle arguments? Possibly allow $1 source, $2 destination. Default values.\n\nMake script executable.\n\nShould include error checking: source exists, backup dir create.\n\nKeep only last 7 backups: Use ls -1t \"$BACKUP_DIR\"/backup_*.tar.gz | tail -n +8 | xargs -r rm -f --\n\nBut careful: ls -t sorting. Better use find + sort.\n\nAlternative robust: mapfile -t backups < <(ls -1t ... ) etc.\n\nAlso handle if no backups.\n\nProvide usage.\n\nProbably provide complete script with comments.\n\nUser prompt simple. Probably answer with code block.\n\nShould we make it generic? Possibly include:\n\n#!/bin/bash\nset -euo pipefail\n\nSOURCE_DIR=\"${1:-/path/to/source}\"\nBACKUP_DIR=\"${2:-/path/to/backups}\"\nRETENTION=7\n\n...\n\nTIMESTAMP=$(date +\"%Y%m%d_%H%M%S\")\nBACKUP_FILE=\"$BACKUP_DIR/backup_${TIMESTAMP}.tar.gz\"\n\nmkdir -p \"$BACKUP_DIR\"\n\nif [[ ! -d \"$SOURCE_DIR\" ]]; then echo error exit 1; fi\n\ntar -czf \"$BACKUP_FILE\" -C \"$(dirname \"$SOURCE_DIR\")\" \"$(basename \"$SOURCE_DIR\")\"\n\necho \"Backup created: $BACKUP_FILE\"\n\n# Prune old backups, keep"
+    },
+    {
+      "prompt": 5,
+      "tokens": 384,
+      "tps": 147.4,
+      "pred_ms": 2598.4,
+      "draft_n": 742,
+      "draft_acc": 276,
+      "text": "We need to respond to user request: Summarise the causes and consequences of the 1929 stock market crash in five paragraphs.\n\nWe need to produce five paragraphs. Likely need to be careful: exactly five paragraphs? Probably yes. Five paragraphs separated by blank lines.\n\nWe need to summarize causes and consequences.\n\nWe should ensure it's five paragraphs. Not more, not less. Probably avoid introductory paragraph separate? The whole answer should be five paragraphs.\n\nWe must be careful not to add extra line breaks that create extra paragraphs? Typically paragraph separated by blank line. So we need 5 blocks of text.\n\nShould we include title? Title might count as paragraph? Safer not to include title separate. Just five paragraphs.\n\nMake sure each paragraph is substantial.\n\nParagraph 1: Context / causes: speculation, margin buying, easy credit, overvaluation, etc.\n\nParagraph 2: Triggers: Black Thursday Oct 24, Black Tuesday Oct 29, etc. Banking panic? Actually causes continued.\n\nParagraph 3: Immediate consequences: wealth destruction, bank failures, credit freeze.\n\nParagraph 4: Longer-term consequences: Great Depression, unemployment, deflation, Hoover policies, etc.\n\nParagraph 5: Legacy / reforms: FDIC, SEC, Glass-Steagall, New Deal, lessons.\n\nNeed to ensure exactly five paragraphs.\n\nPotential pitfalls: If we use bullet points, that might break paragraph count. Avoid bullet points.\n\nUse plain prose.\n\nMake sure not to accidentally add extra paragraph via trailing newline? Probably fine.\n\nWe should ensure tone informative.\n\nUser: \"Summarise the causes and consequences of the 1929 stock market crash in five paragraphs.\"\n\nWe should comply.\n\nProbably British spelling? Summarise is British. Use British spelling? Could use summarize? Safer to use British? Not required. Use neutral.\n\nMake paragraphs distinct.\n\nParagraph 1: Causes - economic boom, speculation"
+    }
+  ]
+}

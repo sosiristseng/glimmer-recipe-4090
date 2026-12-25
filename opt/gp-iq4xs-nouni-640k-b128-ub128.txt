@@ -1,0 +1,7 @@
+  gp0: 384 tok, 128.07 tok/s, draft 260/858
+  gp1: 384 tok, 125.33 tok/s, draft 257/879
+  gp2: 384 tok, 145.12 tok/s, draft 274/747
+  gp3: 384 tok, 108.88 tok/s, draft 238/1005
+  gp4: 384 tok, 143.79 tok/s, draft 273/760
+  gp5: 384 tok, 147.40 tok/s, draft 276/742
+  GREEDY_MEDIAN: 135.93 tok/s

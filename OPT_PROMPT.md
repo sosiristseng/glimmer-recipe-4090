@@ -9,7 +9,7 @@ You are optimising the serving speed of a local LLM on this machine. Use the `in
 - **Metrics to maximise, in priority order:** `c1 decode tok/s, c2 aggregate decode, prefill tok/s at 4K/32K/256K, KV capacity, startup time, TTFT`
 - **Hard constraints:**
   - memory cap `46 GiB system RAM and 23.3 GiB VRAM for the whole stack`;
-  - context `393216 tokens` that must stay stable;
+  - context more than `393216 tokens`;
   - concurrency `2` users at full context;
   - quality `labelled lossy trades allowed (e.g. int8 prefill)`.
 - **Stretch goal from the user:** `more than 100 tok/s c1`. Check it against the ceiling and report honestly.

@@ -1,0 +1,13 @@
+  c1 (6): tg_med=127.02, step_ms_med=24.30 [24.38, 24.42, 24.17, 24.25, 24.27, 24.32], mean_len_med=3.10 [3.12, 3.09, 3.38, 2.51, 3.54, 2.65], acc_med=0.3019
+  c2 (8): tg_med=131.41, step_ms_med=24.45 [27.84, 27.86, 24.4, 24.31, 24.5, 24.4, 24.43, 24.46], mean_len_med=3.25 [3.21, 3.1, 3.33, 3.3, 3.29, 2.72, 3.99, 3.16], acc_med=0.3252
+  prompts (>=1K): [(2777, 856.1, 3243.8), (21658, 6198.1, 3494.3)]
+  graphs reused max=1820, reallocs last=(0, 0)
+  nvidia-smi used/free: 21898 MiB, 2235 MiB
+  gpu_used_peak_mib=23738 gpu_free_min_mib=395
+  gp0: 384 tok, 136.14 tok/s, draft 268/801
+  gp1: 384 tok, 135.39 tok/s, draft 267/801
+  gp2: 384 tok, 133.96 tok/s, draft 266/798
+  gp3: 384 tok, 111.20 tok/s, draft 242/980
+  gp4: 384 tok, 162.89 tok/s, draft 287/667
+  gp5: 384 tok, 128.86 tok/s, draft 261/845
+  GREEDY_MEDIAN: 134.68 tok/s

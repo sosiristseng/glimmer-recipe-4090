@@ -1,0 +1,51 @@
+=== BENCH 576K 22:23:19 ===
+  c1 (6): tg_med=125.56, step_ms_med=24.27 [24.3, 24.34, 24.23, 24.22, 24.24, 24.34], mean_len_med=3.05 [3.45, 3.07, 3.04, 2.54, 3.45, 2.87], acc_med=0.2951
+  c2 (2): tg_med=98.09, step_ms_med=30.92 [30.59, 31.24], mean_len_med=3.04 [2.87, 3.21], acc_med=0.2932
+  prompts (>=1K): [(2777, 856.6, 3241.9), (21513, 6298.6, 3415.5)]
+  graphs reused max=1146, reallocs last=(0, 0)
+  nvidia-smi used/free: 23458 MiB, 675 MiB
+=== SOAK 576K c2 (~575K x 2 = ~1.15M live) 22:24:02 ===
+{
+  "approx_tokens": 578000,
+  "n_conc": 2,
+  "total_prompt_tokens": 1179036,
+  "wall_s": 996.85,
+  "peak_vram_used_mib": 23458,
+  "min_vram_free_mib": 675,
+  "peak_anon_gib": 9.98,
+  "results": [
+    {
+      "seed": 500,
+      "prompt_tokens": 589526,
+      "completion_tokens": 129,
+      "prompt_ms": 994461.7,
+      "prefill_tps": 592.8,
+      "decode_tps": 78.71,
+      "wall_s": 996.74,
+      "retrieval": "3/3",
+      "codes": [
+        "BC7LXTQO",
+        "Z9FAF377",
+        "DLABFMFN"
+      ],
+      "answer_head": "1: BC7LXTQO\n2: Z9FAF377\n3: DLABFMFN"
+    },
+    {
+      "seed": 501,
+      "prompt_tokens": 589510,
+      "completion_tokens": 130,
+      "prompt_ms": 409042.0,
+      "prefill_tps": 1441.2,
+      "decode_tps": 17.89,
+      "wall_s": 416.9,
+      "retrieval": "3/3",
+      "codes": [
+        "KE8WZT09",
+        "6LPBBPSN",
+        "XQHBDOOS"
+      ],
+      "answer_head": "1: KE8WZT09\n2: 6LPBBPSN\n3: XQHBDOOS"
+    }
+  ]
+}
+SOAK_576K_COMPLETE 22:40:39

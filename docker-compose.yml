@@ -57,22 +57,22 @@ services:
       - "999"
       - "-fa"
       - "on"
-      - "-c"
-      - "${KV_POOL:-786432}"
       - "--fit"
       - "off"
       - "-b"
-      - "2048"
+      - "1024"
       - "-ub"
-      - "512"
+      - "1024"
       - "--jinja"
+      # With --no-kv-unified, llama.cpp splits -c (CONTEXT_LENGTH) evenly across SLOTS:
+      # n_ctx_slot = CONTEXT_LENGTH / SLOTS (1048576 / 2 = 524288 per slot).
+      - "--no-kv-unified"
       - "--parallel"
       - "${SLOTS:-2}"
-      - "--kv-unified"
-      - "--kv-unified-per-slot"
-      - "${CONTEXT:-393216}"
+      - "-c"
+      - "${CONTEXT_LENGTH:-1048576}"
       # PR #35154 split KV cache: q4_1 on the 13 global layers + f16 on the 39 SWA layers
-      # fits the full 2x393216 pool at ~21.3 GiB VRAM (~2.0 GiB headroom under 23.3 GiB cap).
+      # fits 2x524288 (--no-kv-unified, -b 1024 -ub 1024) at ~23.5 GiB used (~605 MiB free).
       # DFlash draft KV remains q8_0 (f8_e4m3 draft KV failed to start).
       - "--cache-type-k"
       - "${KV_TYPE:-q4_1}"

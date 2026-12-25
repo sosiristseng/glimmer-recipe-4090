@@ -1,3 +1,0 @@
-  nvidia-smi used/free: 24130 MiB, 3 MiB
-  vram_peak_mib=24114 (23.55 GiB)
-  FLAG: VRAM_CAP_EXCEEDED (24114 MiB > 23859 MiB = 23.3 GiB)

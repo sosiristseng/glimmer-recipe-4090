@@ -1,6 +1,0 @@
-  c1 (6): tg_med=54.79 (no spec)
-  c2 (2): tg_med=52.97 (no spec)
-  prompts (>=1K): [(2777, 793.3, 3500.7), (21658, 6022.3, 3596.3)]
-  graphs reused max=3573, reallocs last=(0, 0)
-  nvidia-smi used/free: 21352 MiB, 2781 MiB
-  vram_peak_mib=21342 (20.84 GiB)

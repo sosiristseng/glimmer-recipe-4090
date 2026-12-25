@@ -1,8 +1,0 @@
-{
- "name": "f8-dkvf8",
- "time": "2026-12-25T14:47:50",
- "ok": false,
- "error": "server did not become healthy",
- "mem_peak_gib": 21.08,
- "flags": []
-}

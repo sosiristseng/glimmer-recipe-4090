@@ -1,0 +1,32 @@
+22:18:31 healthy after 4.2 s
+22:19:00 c1 median 114.22 [138.25, 119.39, 92.31, 107.02, 124.56, 109.05]
+22:19:06 c2 aggregate 173.73
+22:19:07 prefill ~4096 2506.2 tok/s over 2922 tokens
+22:19:15 prefill ~32768 2557.9 tok/s over 21658 tokens
+{
+ "name": "iq4xs-nouni-640k-b128-ub128",
+ "time": "2026-12-25T22:18:26",
+ "startup_s": 4.2,
+ "ttft_short_ms": 115.4,
+ "c1_decode": 114.22,
+ "c1_all": [
+  138.25,
+  119.39,
+  92.31,
+  107.02,
+  124.56,
+  109.05
+ ],
+ "c2_aggregate": 173.73,
+ "c2_per_stream": [
+  96.28,
+  90.36
+ ],
+ "prefill_4096": 2506.2,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 2557.9,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.39,
+ "flags": []
+}
