@@ -1,0 +1,97 @@
+=== START pr-f8-n7-ctl1 16:43:33 ===
+=== DONE pr-f8-n7-ctl1 16:44:33 ===
+ "startup_s": 4.3,
+ "ttft_short_ms": 105.0,
+ "c1_decode": 137.04,
+ "c2_aggregate": 203.07,
+ "prefill_4096": 3418.0,
+ "prefill_32768": 3511.6,
+ "ok": true,
+ "mem_peak_gib": 26.16,
+ "flags": []
+  c1 (6): tg_med=136.06, step_ms_med=24.05 [23.99, 24.03, 24.09, 24.01, 24.06, 24.14], mean_len_med=3.29 [3.38, 2.89, 3.49, 2.64, 3.36, 3.21], acc_med=0.3298
+  c2 (2): tg_med=113.28, step_ms_med=27.49 [27.57, 27.41], mean_len_med=3.12 [3.25, 2.99], acc_med=0.3041
+  prompts (>=1K): [(2777, 824.9, 3366.4), (21658, 6116.8, 3540.8)]
+  graphs reused max=1103, reallocs last=(0, 0)
+  nvidia-smi used/free: 23630 MiB, 503 MiB
+  vram_peak_mib=23672 (23.12 GiB)
+  gp0: 384 tok, 128.34 tok/s, draft 259/864
+  gp1: 384 tok, 130.71 tok/s, draft 261/847
+  gp2: 384 tok, 116.30 tok/s, draft 246/948
+  gp3: 384 tok, 122.51 tok/s, draft 253/902
+  gp4: 384 tok, 134.03 tok/s, draft 264/812
+  gp5: 384 tok, 152.30 tok/s, draft 278/730
+  GREEDY_MEDIAN: 129.53 tok/s
+=== START pr-f8-swaf16-n7 16:44:33 ===
+=== DONE pr-f8-swaf16-n7 16:45:36 ===
+ "startup_s": 4.3,
+ "ttft_short_ms": 107.5,
+ "c1_decode": 115.28,
+ "c2_aggregate": 181.89,
+ "prefill_4096": 3334.3,
+ "prefill_32768": 3502.7,
+ "ok": true,
+ "mem_peak_gib": 26.5,
+ "flags": []
+  c1 (6): tg_med=114.59, step_ms_med=23.84 [23.85, 23.9, 23.75, 23.81, 23.91, 23.83], mean_len_med=2.74 [3.45, 2.88, 2.33, 2.48, 3.68, 2.6], acc_med=0.2498
+  c2 (2): tg_med=108.07, step_ms_med=27.02 [26.64, 27.4], mean_len_med=2.93 [2.59, 3.27], acc_med=0.2781
+  prompts (>=1K): [(2777, 839.5, 3307.9), (21658, 6131.9, 3532.0)]
+  graphs reused max=1239, reallocs last=(0, 0)
+  nvidia-smi used/free: 23714 MiB, 419 MiB
+  vram_peak_mib=23702 (23.15 GiB)
+  gp0: 384 tok, 160.15 tok/s, draft 283/693
+  gp1: 384 tok, 133.49 tok/s, draft 263/820
+  gp2: 384 tok, 123.59 tok/s, draft 253/891
+  gp3: 384 tok, 121.92 tok/s, draft 251/917
+  gp4: 384 tok, 137.69 tok/s, draft 267/807
+  gp5: 384 tok, 138.14 tok/s, draft 267/795
+  GREEDY_MEDIAN: 135.59 tok/s
+=== START pr-f8-swaf16-n6 16:45:36 ===
+=== DONE pr-f8-swaf16-n6 16:46:36 ===
+ "startup_s": 4.3,
+ "ttft_short_ms": 107.2,
+ "c1_decode": 135.62,
+ "c2_aggregate": 206.84,
+ "prefill_4096": 3336.0,
+ "prefill_32768": 3499.9,
+ "ok": true,
+ "mem_peak_gib": 26.5,
+ "flags": []
+  c1 (6): tg_med=134.70, step_ms_med=23.57 [23.53, 23.48, 23.56, 23.57, 23.64, 23.67], mean_len_med=3.19 [3.25, 2.81, 3.42, 2.54, 3.29, 3.12], acc_med=0.3658
+  c2 (2): tg_med=114.45, step_ms_med=26.73 [26.75, 26.71], mean_len_med=3.06 [3.15, 2.98], acc_med=0.3475
+  prompts (>=1K): [(2777, 840.2, 3305.3), (21658, 6129.5, 3533.4)]
+  graphs reused max=1144, reallocs last=(0, 0)
+  nvidia-smi used/free: 23714 MiB, 419 MiB
+  vram_peak_mib=23716 (23.16 GiB)
+  gp0: 384 tok, 155.29 tok/s, draft 279/619
+  gp1: 384 tok, 132.60 tok/s, draft 261/728
+  gp2: 384 tok, 125.60 tok/s, draft 254/759
+  gp3: 384 tok, 118.97 tok/s, draft 247/811
+  gp4: 384 tok, 133.98 tok/s, draft 262/722
+  gp5: 384 tok, 134.80 tok/s, draft 263/707
+  GREEDY_MEDIAN: 133.29 tok/s
+=== START pr-q41-swaf16-n7 16:46:36 ===
+=== DONE pr-q41-swaf16-n7 16:47:38 ===
+ "startup_s": 4.2,
+ "ttft_short_ms": 110.6,
+ "c1_decode": 121.62,
+ "c2_aggregate": 194.54,
+ "prefill_4096": 3312.0,
+ "prefill_32768": 3485.4,
+ "ok": true,
+ "mem_peak_gib": 24.66,
+ "flags": []
+  c1 (6): tg_med=120.86, step_ms_med=23.82 [23.87, 23.9, 23.8, 23.83, 23.82, 23.67], mean_len_med=2.88 [3.21, 2.7, 3.02, 2.49, 3.57, 2.73], acc_med=0.2686
+  c2 (2): tg_med=109.81, step_ms_med=27.22 [27.09, 27.34], mean_len_med=3.00 [2.84, 3.15], acc_med=0.2866
+  prompts (>=1K): [(2777, 846.5, 3280.6), (21658, 6160.4, 3515.7)]
+  graphs reused max=1195, reallocs last=(0, 0)
+  nvidia-smi used/free: 21848 MiB, 2285 MiB
+  vram_peak_mib=23722 (23.17 GiB)
+  gp0: 384 tok, 148.56 tok/s, draft 276/729
+  gp1: 384 tok, 127.21 tok/s, draft 258/870
+  gp2: 384 tok, 126.21 tok/s, draft 257/863
+  gp3: 384 tok, 110.92 tok/s, draft 240/996
+  gp4: 384 tok, 140.95 tok/s, draft 270/784
+  gp5: 384 tok, 137.15 tok/s, draft 267/796
+  GREEDY_MEDIAN: 132.18 tok/s
+QUEUE_COMPLETE pr-f8-n7-ctl1 pr-f8-swaf16-n7 pr-f8-swaf16-n6 pr-q41-swaf16-n7

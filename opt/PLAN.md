@@ -95,5 +95,41 @@ Three+ consecutive micro-levers (`GGML_CUDA_PDL`, `GGML_CUDA_MMQ_PREC=q4/q8`, `G
 | **`380K_c1`** (`max_tokens=1024`, `low`) | **377,826** | **1,971.5** | **106.80** | **3/3 exact** | 23,570 MiB | 6.49 GiB | **PASS** |
 | **`380K_c2_soak`** (stream 0 + 1, **755,604 live!**) | 377,826 + 377,778 | 950.1 / 1,950.8 | 88.78 / 4.84* | **6/6 exact** | **23,570 MiB (23.02 GiB)** | **9.28 GiB** | **PASS** (*stream 1 stalled during stream 0's 378K prefill) |
 
+## PR #35154 Split SWA/Global KV Cache (`Dockerfile.llama-server`, `glimmer-llama-server:pr35154`, 2026-12-25)
+- **Image:** `glimmer-llama-server:pr35154` (`sha256:5b3a5304f34c6bb3402e680bad0224943a938f0af02d9b1200b0e38ba424e166`, `3.29 GiB`). Base commit `1d113fe07aaf9ab8cd2348b386df10c6df711374` + PR #35154 (`e09483ccbf39153b8b8825586cb5d0bf7006d7dc`, 1 conflict hunk in `src/llama-context.cpp` `params_mem = {` resolved + `cparams.kv_quantized` updated), CUDA `13.5.0`, `-DCMAKE_CUDA_ARCHITECTURES=89`, `-DGGML_CUDA_FA_ALL_QUANTS=ON`.
+
+### Wave 3A (`queue-pr35154.log`, `GREEDY_PROBE=1`)
+| Run | Change | c1 med | c2 agg | c1 step_ms | c2 step_ms | mean_len c1/c2 | prefill 4K | prefill 32K | TTFT | VRAM MiB | GREEDY med (6-p avg) | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `off-f8-n7-ctl` | official img, `f8`, `n_max=7` | 114.75 | 196.31 | 23.93 | 27.61 | 2.75 / 2.96 | 3445.8 | 3524.1 | 105.9 | 23630 | 129.74 (130.03) | control |
+| `pr-f8-n7-ctl1` | PR img, `f8`, `n_max=7` | 123.80 | 192.71 | 23.98 | 26.96 | 2.96 / 3.30 | 3433.7 | 3524.1 | 105.7 | 23630 | 130.88 (131.15) | 6/6 exact vs official |
+| **`pr-q41-swaf16-n7`** | **`q4_1` global + `f16` SWA, `n_max=7`** | **128.79** | 192.09 | **23.95** | 27.73 | 3.08 / 2.88 | 3329.9 | 3491.8 | 105.3 | **21826** | **132.47 (131.41)** | **PASS (-1,804 MiB vs f8, -0.38 ms vs q41-all)** |
+| `pr-q41-swaf16-n6` | `q4_1` global + `f16` SWA, `n_max=6` | 126.71 | 198.22 | 23.71 | 26.97 | 3.00 / 2.96 | 3334.7 | 3491.7 | 109.4 | 21846 | 129.57 | balanced q4_1 option |
+| `pr-q41-swaf16-n7-ub1024` | `q4_1` + `f16` SWA + `-ub 1024` | 127.78 | 184.32 | 23.91 | 27.46 | 3.04 / 2.99 | 3393.0 | 3512.3 | 107.2 | 22792 | 132.76 (131.96) | recovers prefill (+63/+21) |
+| `pr-q41-all-n7` | `q4_1` everywhere, `n_max=7` | 118.31 | 197.30 | 24.33 | 27.83 | 2.87 / 3.04 | 3457.0 | 3487.2 | 106.6 | 21740 | 132.30 (126.67) | slower than `swa f16` (+0.38 ms step) |
+| `pr-q41-swaq8-n7` | `q4_1` global + `q8_0` SWA | 118.75 | 197.30 | 24.47 | 27.97 | 2.90 / 3.17 | 3388.1 | 3472.6 | 110.8 | 21778 | 121.66 (126.35) | REJECT (slower than `swa f16`) |
+| **`pr-f8-swaf16-n7`** | **`f8_e4m3` global + `f16` SWA, `n_max=7`** | 125.15 | **221.79** | **23.87** | **27.45** | 2.97 / 3.33 | 3324.6 | 3506.1 | 108.1 | 23694 | **135.86 (135.15)** | **NEW BEST non-q4! (+5.1 greedy, 165 MiB headroom)** |
+| `pr-f8-n7-ctl2` | PR img, `f8`, `n_max=7` | 119.93 | 194.05 | 24.00 | 27.56 | 2.85 / 2.90 | 3418.1 | 3517.1 | 105.9 | 23610 | 129.60 (130.08) | 6/6 exact vs `ctl1` |
+
+### Wave 3B Repeat Confirmation (`queue-pr35154-repeat.log`, `GREEDY_PROBE=1`)
+| Run | c1 med | c2 agg | c1 step_ms | c2 step_ms | prefill 4K / 32K | VRAM MiB | GREEDY med |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `pr-f8-n7-ctl1` | 137.04 | 203.07 | 24.05 | 27.49 | 3418.0 / 3511.6 | 23630 | 129.53 |
+| **`pr-f8-swaf16-n7`** | 115.28 | 181.89 | **23.84** | **27.02** | 3334.3 / 3502.7 | 23714 | **135.59** |
+| **`pr-f8-swaf16-n6`** | **135.62** | **206.84** | **23.57** | **26.73** | 3336.0 / 3499.9 | 23714 | 133.29 |
+| **`pr-q41-swaf16-n7`** | 121.62 | 194.54 | **23.82** | 27.22 | 3312.0 / 3485.4 | **21848** | **132.18** |
+
+### PR #35154 Long-Context Soak (`soak-pr35154.log`, `max_tokens=1024`, `reasoning_effort=low`, `temp=0.0`)
+| Config | Test | Prompt tokens | Prefill tok/s | Decode tok/s | Retrieval | Peak VRAM | Peak anon | Notes |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `pr-q41-swaf16-n7` | `256K_c1` | 258,573 | 2,281.5 | 100.38 | **3/3 exact** | 21,790 MiB | 2.88 GiB | clean |
+| `pr-q41-swaf16-n7` | `380K_c1` | 374,722 | 1,938.0 | 107.75 | **3/3 exact** | 21,790 MiB | 4.13 GiB | clean |
+| `pr-q41-swaf16-n7` | `380K_c2` (749,160 live) | 374,540 + 374,620 | 1,919.8 / 932.4 | 4.72* / 92.80 | **6/6 exact** | **21,790 MiB (21.28 GiB)** | 6.33 GiB | *stream 0 stalled during stream 1 prefill |
+| `pr-f8-swaf16-n7` | `256K_c1` | 258,573 | 2,314.6 | **122.02** | **3/3 exact** | 23,654 MiB | 2.88 GiB | clean |
+| `pr-f8-swaf16-n7` | `380K_c1` | 374,722 | 1,071.7* | 68.92* | **3/3 exact** | 23,654 MiB | 7.74 GiB | *overlapped by ext 305.6K LAN req |
+| `pr-f8-swaf16-n7` | `380K_c2` (749,160 live) | 374,540 + 374,620 | 915.9* / 1,943.9 | 79.81 / 4.75* | **6/6 exact** | **23,672 MiB (23.12 GiB)** | 10.56 GiB | *overlapped by ext 307K LAN req |
+
 ## Final Selected Winner
-- **Config:** [best-config.json](file:///home/sosiristseng/glimmer/opt/best-config.json) (`f8-nmax7-gopt`), deployed to `docker-compose.yml`, `.env.example`, and `.env` (`KV_POOL=786432`).
+- **Active default (`docker-compose.yml`, `.env.example`, `.env`, `best-config.json`, live on `:8080`):** `pr-q41-swaf16-n7-ub1024` (`glimmer-llama-server:pr35154`, `q4_1` global + `f16` SWA, `-ub 1024`, `KV_POOL=786432`, `n_max=7`, `--backend-sampling`, `GGML_CUDA_GRAPH_OPT=1`, `132.76` greedy / `131.96` avg, `23.91 ms` c1 step, `27.46 ms` c2 step, `3,393.0 / 3,512.3` prefill, `22,792 MiB` / `22.26 GiB`; `-ub 512` variant was long-context soaked `3/3` + `6/6`, `-ub 1024` soak not yet run).
+- **Highest non-q4 PR #35154 option:** `pr-f8-swaf16-n7` (`f8_e4m3` global + `f16` SWA, `135.59–135.86` greedy, `23.84–23.87 ms` c1 step, `27.02–27.45 ms` c2 step, `23,714 MiB` / `23.16 GiB`, `3/3` + `6/6` soaked).
+- **Previous official-image baseline:** `f8-nmax7-gopt` (`129.78` greedy, `24.02 ms` c1 step, `23,630 MiB`).

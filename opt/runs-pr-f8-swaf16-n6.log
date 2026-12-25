@@ -1,0 +1,32 @@
+16:45:41 healthy after 4.3 s
+16:46:06 c1 median 135.62 [138.79, 120.15, 145.96, 108.13, 139.92, 132.46]
+16:46:11 c2 aggregate 206.84
+16:46:12 prefill ~4096 3336.0 tok/s over 2922 tokens
+16:46:18 prefill ~32768 3499.9 tok/s over 21658 tokens
+{
+ "name": "pr-f8-swaf16-n6",
+ "time": "2026-12-25T16:45:36",
+ "startup_s": 4.3,
+ "ttft_short_ms": 107.2,
+ "c1_decode": 135.62,
+ "c1_all": [
+  138.79,
+  120.15,
+  145.96,
+  108.13,
+  139.92,
+  132.46
+ ],
+ "c2_aggregate": 206.84,
+ "c2_per_stream": [
+  112.46,
+  118.77
+ ],
+ "prefill_4096": 3336.0,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3499.9,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.5,
+ "flags": []
+}

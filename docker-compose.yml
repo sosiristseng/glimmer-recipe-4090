@@ -20,7 +20,10 @@ services:
     restart: "no"
 
   muse-glimmer:
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda13
+    build:
+      context: .
+      dockerfile: Dockerfile.llama-server
+    image: glimmer-llama-server:pr35154
     container_name: muse-glimmer-llama-server
     restart: unless-stopped
     depends_on:
@@ -61,19 +64,24 @@ services:
       - "-b"
       - "2048"
       - "-ub"
-      - "512"
+      - "1024"
       - "--jinja"
       - "--parallel"
       - "${SLOTS:-2}"
       - "--kv-unified"
       - "--kv-unified-per-slot"
       - "${CONTEXT:-393216}"
-      # FP8 (f8_e4m3) KV cache on target fits full 2x393216 pool under 23.3 GiB VRAM and beats q8_0 speed.
+      # PR #35154 split KV cache: q4_1 on the 13 global layers + f16 on the 39 SWA layers
+      # fits the full 2x393216 pool at ~21.3 GiB VRAM (~2.0 GiB headroom under 23.3 GiB cap).
       # DFlash draft KV remains q8_0 (f8_e4m3 draft KV failed to start).
       - "--cache-type-k"
-      - "${KV_TYPE:-f8_e4m3}"
+      - "${KV_TYPE:-q4_1}"
       - "--cache-type-v"
-      - "${KV_TYPE:-f8_e4m3}"
+      - "${KV_TYPE:-q4_1}"
+      - "--cache-type-k-swa"
+      - "${KV_TYPE_SWA:-f16}"
+      - "--cache-type-v-swa"
+      - "${KV_TYPE_SWA:-f16}"
       - "--backend-sampling"
       - "--spec-draft-type-k"
       - "q8_0"

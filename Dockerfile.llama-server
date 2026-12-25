@@ -1,0 +1,94 @@
+# Custom llama-server build with PR #35154 (--cache-type-k-swa / --cache-type-v-swa)
+# and all FlashAttention KV quant kernels enabled (-DGGML_CUDA_FA_ALL_QUANTS=ON).
+#
+# Base commit matches ghcr.io/ggml-org/llama.cpp:server-cuda13 (b13681, 2026-12-24).
+ARG UBUNTU_VERSION=24.04
+ARG CUDA_VERSION=13.5.0
+ARG GCC_VERSION=14
+ARG BASE_CUDA_DEV_CONTAINER=docker.io/nvidia/cuda:${CUDA_VERSION}-devel-ubuntu${UBUNTU_VERSION}
+ARG BASE_CUDA_RUN_CONTAINER=docker.io/nvidia/cuda:${CUDA_VERSION}-runtime-ubuntu${UBUNTU_VERSION}
+
+FROM ${BASE_CUDA_DEV_CONTAINER} AS build
+
+ARG GCC_VERSION
+ARG CUDA_DOCKER_ARCH=89
+ARG LLAMA_CPP_REPO=https://github.com/ggml-org/llama.cpp.git
+ARG LLAMA_CPP_COMMIT=1d113fe07aaf9ab8cd2348b386df10c6df711374
+ARG PR_NUMBER=35154
+ARG PR_COMMIT=e09483ccbf39153b8b8825586cb5d0bf7006d7dc
+ARG FA_ALL_QUANTS=ON
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      ca-certificates \
+      gcc-${GCC_VERSION} \
+      g++-${GCC_VERSION} \
+      build-essential \
+      cmake \
+      ninja-build \
+      python3 \
+      git \
+      libssl-dev \
+      libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV CC=gcc-${GCC_VERSION} CXX=g++-${GCC_VERSION} CUDAHOSTCXX=g++-${GCC_VERSION}
+
+WORKDIR /src
+RUN git clone --filter=blob:none --no-checkout "${LLAMA_CPP_REPO}" llama.cpp && \
+    cd llama.cpp && \
+    git checkout --detach "${LLAMA_CPP_COMMIT}" && \
+    git config user.email "build@local" && \
+    git config user.name "build" && \
+    git fetch origin "pull/${PR_NUMBER}/head" && \
+    test "$(git rev-parse FETCH_HEAD)" = "${PR_COMMIT}" && \
+    (git merge --no-edit --no-ff FETCH_HEAD || true) && \
+    python3 -c 'import pathlib, re; p = pathlib.Path("src/llama-context.cpp"); s = p.read_text(); repl = "        params_mem = {\n            /*.type_k     =*/ params.type_k,\n            /*.type_v     =*/ params.type_v,\n            /*.type_k_swa =*/ params.type_k_swa,\n            /*.type_v_swa =*/ params.type_v_swa,\n            /*.swa_full   =*/ params.swa_full,\n            /*.ctx_type   =*/ cparams.ctx_type,\n            /*.mem_other  =*/ llama_get_memory(cparams.ctx_other),\n            /*.no_alloc   =*/ model.no_alloc(),\n"; pat = re.compile(r"<<<<<<<[^\n]*\n.*?>>>>>>>[^\n]*\n", re.S); hits = pat.findall(s); assert len(hits) == 1 and "params_mem = {" in hits[0], f"unexpected conflicts: {hits!r}"; s_new = pat.sub(repl, s, count=1); old_kvq = "cparams.kv_quantized   = ggml_is_quantized(params.type_k) || ggml_is_quantized(params.type_v);"; new_kvq = "cparams.kv_quantized   = ggml_is_quantized(params.type_k) || ggml_is_quantized(params.type_v) || ggml_is_quantized(params.type_k_swa) || ggml_is_quantized(params.type_v_swa);"; assert old_kvq in s_new, "kv_quantized line not found"; s_new = s_new.replace(old_kvq, new_kvq, 1); assert "<<<<<<<" not in s_new and ">>>>>>>" not in s_new; p.write_text(s_new)' && \
+    git add src/llama-context.cpp && \
+    test -z "$(git ls-files -u)" && \
+    ! git grep -n -I '<<<<<<<' -- src/ common/ include/ tools/
+
+WORKDIR /src/llama.cpp
+RUN cmake -B build -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_CUDA_ARCHITECTURES="${CUDA_DOCKER_ARCH}" \
+      -DGGML_NATIVE=OFF \
+      -DGGML_CUDA=ON \
+      -DGGML_CUDA_FA=ON \
+      -DGGML_CUDA_FA_ALL_QUANTS="${FA_ALL_QUANTS}" \
+      -DGGML_BACKEND_DL=ON \
+      -DGGML_CPU_ALL_VARIANTS=ON \
+      -DLLAMA_BUILD_TESTS=OFF \
+      -DLLAMA_BUILD_EXAMPLES=OFF \
+      -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-shlib-undefined \
+      . && \
+    cmake --build build --target llama-server -j"$(nproc)" && \
+    mkdir -p /app/lib /app/bin && \
+    find build -name "*.so*" -exec cp -P {} /app/lib \; && \
+    cp build/bin/llama-server /app/bin/llama-server
+
+FROM ${BASE_CUDA_RUN_CONTAINER} AS server
+
+ARG LLAMA_CPP_COMMIT=1d113fe07aaf9ab8cd2348b386df10c6df711374
+ARG PR_NUMBER=35154
+ARG PR_COMMIT=e09483ccbf39153b8b8825586cb5d0bf7006d7dc
+LABEL org.opencontainers.image.title="llama.cpp (custom PR #35154)" \
+      org.opencontainers.image.description="llama-server with --cache-type-{k,v}-swa and GGML_CUDA_FA_ALL_QUANTS=ON" \
+      org.opencontainers.image.revision="${LLAMA_CPP_COMMIT}+pr35154-${PR_COMMIT}"
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libgomp1 curl ffmpeg && \
+    rm -rf /var/lib/apt/lists/*
+
+ENV LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/nvidia/lib:${LD_LIBRARY_PATH}
+ENV LLAMA_ARG_HOST=0.0.0.0
+ENV LLAMA_ARG_PORT=8080
+
+COPY --from=build /app/lib/ /app/
+COPY --from=build /app/bin/llama-server /app/llama-server
+
+WORKDIR /app
+
+HEALTHCHECK CMD [ "curl", "-f", "http://localhost:8080/health" ]
+
+ENTRYPOINT [ "/app/llama-server" ]

@@ -18,6 +18,7 @@ Measured hardware (2026-12-25, `nvcc -O3 -arch=sm_89`, idle GPU, CUDA 13.1/13.5,
   - `f16`: `13,312 B/tok` (4.88 GiB / 393K)
   - `q8_0`: **`7,072 B/tok`** (2.59 GiB / 393K, **5.18 GiB** for true `2 × 393,216 = 786,432` pool)
   - `f8_e4m3`: `~6,656 B/tok` (2.44 GiB / 393K)
+  - `q4_1`: **`4,160 B/tok`** (1.53 GiB / 393K, **3.05 GiB** for `786,432` pool)
   - `q4_0`: **`3,744 B/tok`** (1.37 GiB / 393K, **2.74 GiB** for `786,432` pool)
 - **Draft (`dflash`):** 5 layers (all SWA=2048, 8 KV heads, non-causal), `block_size=16`, `n_extract=5` (`[2, 14, 26, 38, 50]`). Total tensor bytes: **1.8709 GB** (1.4377 GB Q4_K + 0.4318 GB BF16 + 0.0014 GB F32). Both `Q4_K_M` and `Q4_K` GGUFs have identical byte totals.
 

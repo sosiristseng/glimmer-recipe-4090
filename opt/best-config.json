@@ -1,9 +1,11 @@
 {
-  "name": "f8-nmax7-gopt",
+  "name": "pr-q41-swaf16-n7-ub1024",
   "base_url": "http://127.0.0.1:8080",
   "model": "muse-glimmer-1.5",
   "launch": [
     "/home/sosiristseng/glimmer/opt/launch.sh",
+    "--image",
+    "glimmer-llama-server:pr35154",
     "--env",
     "GGML_CUDA_GRAPH_OPT=1",
     "--",
@@ -31,7 +33,7 @@
     "-b",
     "2048",
     "-ub",
-    "512",
+    "1024",
     "--jinja",
     "--parallel",
     "2",
@@ -39,9 +41,9 @@
     "--kv-unified-per-slot",
     "393216",
     "--cache-type-k",
-    "f8_e4m3",
+    "q4_1",
     "--cache-type-v",
-    "f8_e4m3",
+    "q4_1",
     "--spec-draft-type-k",
     "q8_0",
     "--spec-draft-type-v",
@@ -58,7 +60,11 @@
     "8080",
     "--alias",
     "muse-glimmer-1.5",
-    "--backend-sampling"
+    "--backend-sampling",
+    "--cache-type-k-swa",
+    "f16",
+    "--cache-type-v-swa",
+    "f16"
   ],
   "stop": [
     "/home/sosiristseng/glimmer/opt/stop.sh",
@@ -110,7 +116,7 @@
     "-b",
     "2048",
     "-ub",
-    "512",
+    "1024",
     "--jinja",
     "--parallel",
     "2",
@@ -118,9 +124,9 @@
     "--kv-unified-per-slot",
     "393216",
     "--cache-type-k",
-    "f8_e4m3",
+    "q4_1",
     "--cache-type-v",
-    "f8_e4m3",
+    "q4_1",
     "--spec-draft-type-k",
     "q8_0",
     "--spec-draft-type-v",
@@ -137,9 +143,14 @@
     "8080",
     "--alias",
     "muse-glimmer-1.5",
-    "--backend-sampling"
+    "--backend-sampling",
+    "--cache-type-k-swa",
+    "f16",
+    "--cache-type-v-swa",
+    "f16"
   ],
   "env": {
     "GGML_CUDA_GRAPH_OPT": "1"
-  }
+  },
+  "image": "glimmer-llama-server:pr35154"
 }

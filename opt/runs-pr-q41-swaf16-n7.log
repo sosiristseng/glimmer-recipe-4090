@@ -1,0 +1,32 @@
+16:46:41 healthy after 4.2 s
+16:47:07 c1 median 121.62 [135.16, 113.39, 127.46, 104.85, 150.75, 115.78]
+16:47:13 c2 aggregate 194.54
+16:47:14 prefill ~4096 3312.0 tok/s over 2922 tokens
+16:47:20 prefill ~32768 3485.4 tok/s over 21658 tokens
+{
+ "name": "pr-q41-swaf16-n7",
+ "time": "2026-12-25T16:46:36",
+ "startup_s": 4.2,
+ "ttft_short_ms": 110.6,
+ "c1_decode": 121.62,
+ "c1_all": [
+  135.16,
+  113.39,
+  127.46,
+  104.85,
+  150.75,
+  115.78
+ ],
+ "c2_aggregate": 194.54,
+ "c2_per_stream": [
+  116.2,
+  105.62
+ ],
+ "prefill_4096": 3312.0,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3485.4,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 24.66,
+ "flags": []
+}

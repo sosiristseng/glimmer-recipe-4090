@@ -1,0 +1,32 @@
+16:15:12 healthy after 4.3 s
+16:15:39 c1 median 119.93 [129.1, 124.12, 95.28, 111.19, 143.72, 115.73]
+16:15:44 c2 aggregate 194.05
+16:15:45 prefill ~4096 3418.1 tok/s over 2922 tokens
+16:15:51 prefill ~32768 3517.1 tok/s over 21658 tokens
+{
+ "name": "pr-f8-n7-ctl2",
+ "time": "2026-12-25T16:15:06",
+ "startup_s": 4.3,
+ "ttft_short_ms": 105.9,
+ "c1_decode": 119.93,
+ "c1_all": [
+  129.1,
+  124.12,
+  95.28,
+  111.19,
+  143.72,
+  115.73
+ ],
+ "c2_aggregate": 194.05,
+ "c2_per_stream": [
+  106.95,
+  105.1
+ ],
+ "prefill_4096": 3418.1,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3517.1,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.13,
+ "flags": []
+}

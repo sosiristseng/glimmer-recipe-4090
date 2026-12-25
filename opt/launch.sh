@@ -8,6 +8,7 @@ DOCKER_ENV=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --env) DOCKER_ENV+=(-e "$2"); shift 2 ;;
+    --image) IMAGE="$2"; shift 2 ;;
     --) shift; break ;;
     *) break ;;
   esac
