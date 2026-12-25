@@ -1,0 +1,32 @@
+14:15:16 healthy after 4.3 s
+14:15:44 c1 median 117.11 [116.1, 118.13, 120.81, 98.56, 121.87, 108.3]
+14:15:50 c2 aggregate 179.47
+14:15:51 prefill ~4096 3443.2 tok/s over 2922 tokens
+14:15:57 prefill ~32768 3481.0 tok/s over 21658 tokens
+{
+ "name": "nmax8",
+ "time": "2026-12-25T14:15:11",
+ "startup_s": 4.3,
+ "ttft_short_ms": 103.3,
+ "c1_decode": 117.11,
+ "c1_all": [
+  116.1,
+  118.13,
+  120.81,
+  98.56,
+  121.87,
+  108.3
+ ],
+ "c2_aggregate": 179.47,
+ "c2_per_stream": [
+  104.02,
+  92.14
+ ],
+ "prefill_4096": 3443.2,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3481.0,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.2,
+ "flags": []
+}

@@ -1,0 +1,6 @@
+  c1 (6): tg_med=124.86, step_ms_med=24.23 [24.2, 24.16, 24.35, 24.29, 24.21, 24.25], mean_len_med=3.02 [3.04, 3.01, 3.52, 2.58, 3.55, 2.68], acc_med=0.3395
+  c2 (2): tg_med=101.78, step_ms_med=27.49 [27.26, 27.72], mean_len_med=2.80 [2.59, 3.02], acc_med=0.3032
+  prompts (>=1K): [(2777, 834.1, 3329.3), (21658, 6181.7, 3503.6)]
+  graphs reused max=1175, reallocs last=(0, 0)
+  nvidia-smi used/free: 23612 MiB, 521 MiB
+  vram_peak_mib=23612 (23.06 GiB)

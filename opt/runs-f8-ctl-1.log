@@ -1,0 +1,32 @@
+15:00:18 healthy after 4.3 s
+15:00:44 c1 median 126.84 [131.1, 124.46, 135.29, 108.04, 129.23, 113.53]
+15:00:49 c2 aggregate 194.99
+15:00:50 prefill ~4096 3504.5 tok/s over 2922 tokens
+15:00:56 prefill ~32768 3527.6 tok/s over 21658 tokens
+{
+ "name": "f8-ctl-1",
+ "time": "2026-12-25T15:00:13",
+ "startup_s": 4.3,
+ "ttft_short_ms": 102.9,
+ "c1_decode": 126.84,
+ "c1_all": [
+  131.1,
+  124.46,
+  135.29,
+  108.04,
+  129.23,
+  113.53
+ ],
+ "c2_aggregate": 194.99,
+ "c2_per_stream": [
+  116.79,
+  104.51
+ ],
+ "prefill_4096": 3504.5,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3527.6,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.15,
+ "flags": []
+}

@@ -1,0 +1,18 @@
+=== START nospec-q4kxl 15:15:52 ===
+=== DONE nospec-q4kxl 15:17:09 ===
+ "startup_s": 3.3,
+ "ttft_short_ms": 126.6,
+ "c1_decode": 55.12,
+ "c2_aggregate": 105.43,
+ "prefill_4096": 3568.2,
+ "prefill_32768": 3572.9,
+ "ok": true,
+ "mem_peak_gib": 23.53,
+ "flags": []
+  c1 (6): tg_med=54.79 (no spec)
+  c2 (2): tg_med=52.97 (no spec)
+  prompts (>=1K): [(2777, 793.3, 3500.7), (21658, 6022.3, 3596.3)]
+  graphs reused max=3573, reallocs last=(0, 0)
+  nvidia-smi used/free: 21352 MiB, 2781 MiB
+  vram_peak_mib=21342 (20.84 GiB)
+QUEUE_COMPLETE nospec-q4kxl

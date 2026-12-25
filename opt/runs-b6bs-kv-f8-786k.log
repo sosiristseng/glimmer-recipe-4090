@@ -1,0 +1,32 @@
+14:36:36 healthy after 4.3 s
+14:37:04 c1 median 123.16 [126.1, 120.22, 94.53, 100.82, 128.93, 126.2]
+14:37:09 c2 aggregate 205.09
+14:37:10 prefill ~4096 3483.5 tok/s over 2922 tokens
+14:37:16 prefill ~32768 3521.7 tok/s over 21658 tokens
+{
+ "name": "b6bs-kv-f8-786k",
+ "time": "2026-12-25T14:36:31",
+ "startup_s": 4.3,
+ "ttft_short_ms": 102.1,
+ "c1_decode": 123.16,
+ "c1_all": [
+  126.1,
+  120.22,
+  94.53,
+  100.82,
+  128.93,
+  126.2
+ ],
+ "c2_aggregate": 205.09,
+ "c2_per_stream": [
+  111.38,
+  112.07
+ ],
+ "prefill_4096": 3483.5,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3521.7,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.12,
+ "flags": []
+}

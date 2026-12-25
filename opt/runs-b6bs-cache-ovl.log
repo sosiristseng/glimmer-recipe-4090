@@ -1,0 +1,32 @@
+14:27:06 healthy after 4.2 s
+14:27:35 c1 median 111.86 [125.97, 115.26, 91.34, 101.16, 126.25, 108.46]
+14:27:40 c2 aggregate 186.67
+14:27:41 prefill ~4096 3431.3 tok/s over 2922 tokens
+14:27:47 prefill ~32768 3479.9 tok/s over 21658 tokens
+{
+ "name": "b6bs-cache-ovl",
+ "time": "2026-12-25T14:27:01",
+ "startup_s": 4.2,
+ "ttft_short_ms": 104.7,
+ "c1_decode": 111.86,
+ "c1_all": [
+  125.97,
+  115.26,
+  91.34,
+  101.16,
+  126.25,
+  108.46
+ ],
+ "c2_aggregate": 186.67,
+ "c2_per_stream": [
+  107.07,
+  100.59
+ ],
+ "prefill_4096": 3431.3,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3479.9,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.17,
+ "flags": []
+}

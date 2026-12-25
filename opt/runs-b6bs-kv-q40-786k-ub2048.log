@@ -1,0 +1,32 @@
+14:44:32 healthy after 4.7 s
+14:45:01 c1 median 111.59 [124.95, 113.73, 95.1, 104.62, 148.88, 109.44]
+14:45:06 c2 aggregate 181.37
+14:45:07 prefill ~4096 None tok/s over None tokens
+{
+ "name": "b6bs-kv-q40-786k-ub2048",
+ "time": "2026-12-25T14:44:26",
+ "startup_s": 4.7,
+ "ttft_short_ms": 103.9,
+ "c1_decode": 111.59,
+ "c1_all": [
+  124.95,
+  113.73,
+  95.1,
+  104.62,
+  148.88,
+  109.44
+ ],
+ "c2_aggregate": 181.37,
+ "c2_per_stream": [
+  111.34,
+  112.03
+ ],
+ "prefill_4096": null,
+ "prefill_4096_tokens": null,
+ "ok": false,
+ "error": "ConnectionResetError(104, 'Connection reset by peer')",
+ "mem_peak_gib": 26.28,
+ "flags": [
+  "REQ_FAIL"
+ ]
+}

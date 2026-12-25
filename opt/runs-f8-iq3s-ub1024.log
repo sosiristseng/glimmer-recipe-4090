@@ -1,0 +1,32 @@
+14:56:38 healthy after 4.2 s
+14:57:05 c1 median 122.42 [134.49, 123.86, 103.98, 109.84, 146.2, 120.98]
+14:57:11 c2 aggregate 180.46
+14:57:11 prefill ~4096 3487.3 tok/s over 2922 tokens
+14:57:18 prefill ~32768 3508.8 tok/s over 21658 tokens
+{
+ "name": "f8-iq3s-ub1024",
+ "time": "2026-12-25T14:56:33",
+ "startup_s": 4.2,
+ "ttft_short_ms": 96.4,
+ "c1_decode": 122.42,
+ "c1_all": [
+  134.49,
+  123.86,
+  103.98,
+  109.84,
+  146.2,
+  120.98
+ ],
+ "c2_aggregate": 180.46,
+ "c2_per_stream": [
+  104.14,
+  99.43
+ ],
+ "prefill_4096": 3487.3,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3508.8,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 23.6,
+ "flags": []
+}

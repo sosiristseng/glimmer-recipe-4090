@@ -1,0 +1,7 @@
+  c1 (6): tg_med=122.39, step_ms_med=23.95 [23.98, 23.81, 23.97, 23.78, 23.92, 24.04], mean_len_med=2.93 [3.01, 2.85, 2.26, 2.39, 3.07, 3.02], acc_med=0.3243
+  c2 (2): tg_med=110.66, step_ms_med=27.28 [27.23, 27.33], mean_len_med=3.02 [3.01, 3.04], acc_med=0.3380
+  prompts (>=1K): [(2777, 810.0, 3428.4), (21658, 6106.3, 3546.8)]
+  graphs reused max=1256, reallocs last=(0, 0)
+  nvidia-smi used/free: 23602 MiB, 531 MiB
+  vram_peak_mib=23960 (23.40 GiB)
+  FLAG: VRAM_CAP_EXCEEDED (23960 MiB > 23859 MiB = 23.3 GiB)

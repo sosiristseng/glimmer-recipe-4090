@@ -1,0 +1,12 @@
+14:45:12 healthy after 4.4 s
+{
+ "name": "b6bs-dub64-ub1024",
+ "time": "2026-12-25T14:45:07",
+ "startup_s": 4.4,
+ "ok": false,
+ "error": "ConnectionResetError(104, 'Connection reset by peer')",
+ "mem_peak_gib": 25.02,
+ "flags": [
+  "REQ_FAIL"
+ ]
+}

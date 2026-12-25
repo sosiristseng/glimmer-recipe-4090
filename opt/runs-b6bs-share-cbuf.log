@@ -1,0 +1,32 @@
+14:27:52 healthy after 4.2 s
+14:28:20 c1 median 117.06 [118.93, 113.84, 115.18, 97.86, 131.76, 119.58]
+14:28:25 c2 aggregate 200.76
+14:28:26 prefill ~4096 3430.8 tok/s over 2922 tokens
+14:28:33 prefill ~32768 3473.5 tok/s over 21658 tokens
+{
+ "name": "b6bs-share-cbuf",
+ "time": "2026-12-25T14:27:47",
+ "startup_s": 4.2,
+ "ttft_short_ms": 105.7,
+ "c1_decode": 117.06,
+ "c1_all": [
+  118.93,
+  113.84,
+  115.18,
+  97.86,
+  131.76,
+  119.58
+ ],
+ "c2_aggregate": 200.76,
+ "c2_per_stream": [
+  124.31,
+  108.39
+ ],
+ "prefill_4096": 3430.8,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3473.5,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.17,
+ "flags": []
+}

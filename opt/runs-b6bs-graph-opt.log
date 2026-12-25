@@ -1,0 +1,32 @@
+14:25:37 healthy after 4.3 s
+14:26:03 c1 median 125.69 [126.22, 125.16, 145.4, 106.59, 147.46, 110.92]
+14:26:09 c2 aggregate 178.68
+14:26:10 prefill ~4096 3387.1 tok/s over 2922 tokens
+14:26:16 prefill ~32768 3475.1 tok/s over 21658 tokens
+{
+ "name": "b6bs-graph-opt",
+ "time": "2026-12-25T14:25:33",
+ "startup_s": 4.3,
+ "ttft_short_ms": 108.2,
+ "c1_decode": 125.69,
+ "c1_all": [
+  126.22,
+  125.16,
+  145.4,
+  106.59,
+  147.46,
+  110.92
+ ],
+ "c2_aggregate": 178.68,
+ "c2_per_stream": [
+  109.78,
+  95.64
+ ],
+ "prefill_4096": 3387.1,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3475.1,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.16,
+ "flags": []
+}

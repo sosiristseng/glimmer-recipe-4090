@@ -29,6 +29,7 @@ services:
     shm_size: 32g
     environment:
       HF_TOKEN: ${HF_TOKEN:-}
+      GGML_CUDA_GRAPH_OPT: "1"
     ports:
       # Listen on all host interfaces for LAN access.
       - "0.0.0.0:8080:8080"
@@ -46,7 +47,7 @@ services:
       - "/models/${MMPROJ}"
       - "--no-mmproj-offload"
       - "--spec-draft-n-max"
-      - "15"
+      - "${N_DRAFT:-7}"
       - "-ngld"
       - "999"
       - "-ngl"
@@ -54,7 +55,7 @@ services:
       - "-fa"
       - "on"
       - "-c"
-      - "${KV_POOL:-524288}"
+      - "${KV_POOL:-786432}"
       - "--fit"
       - "off"
       - "-b"
@@ -66,12 +67,14 @@ services:
       - "${SLOTS:-2}"
       - "--kv-unified"
       - "--kv-unified-per-slot"
-      - "${CONTEXT:-524288}"
-      # Q8_0 KV cache for both the target and the DFlash draft model.
+      - "${CONTEXT:-393216}"
+      # FP8 (f8_e4m3) KV cache on target fits full 2x393216 pool under 23.3 GiB VRAM and beats q8_0 speed.
+      # DFlash draft KV remains q8_0 (f8_e4m3 draft KV failed to start).
       - "--cache-type-k"
-      - "q8_0"
+      - "${KV_TYPE:-f8_e4m3}"
       - "--cache-type-v"
-      - "q8_0"
+      - "${KV_TYPE:-f8_e4m3}"
+      - "--backend-sampling"
       - "--spec-draft-type-k"
       - "q8_0"
       - "--spec-draft-type-v"

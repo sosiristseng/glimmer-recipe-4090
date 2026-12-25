@@ -1,0 +1,121 @@
+=== START f8-nmax5 14:59:09 ===
+=== DONE f8-nmax5 15:00:13 ===
+ "startup_s": 4.2,
+ "ttft_short_ms": 101.9,
+ "c1_decode": 117.84,
+ "c2_aggregate": 196.67,
+ "prefill_4096": 3516.6,
+ "prefill_32768": 3528.4,
+ "ok": true,
+ "mem_peak_gib": 26.15,
+ "flags": []
+  c1 (6): tg_med=117.14, step_ms_med=23.62 [23.8, 23.57, 23.58, 23.61, 23.78, 23.63], mean_len_med=2.77 [2.92, 2.81, 2.37, 2.39, 3.3, 2.73], acc_med=0.3548
+  c2 (2): tg_med=113.90, step_ms_med=26.62 [26.36, 26.87], mean_len_med=3.04 [2.75, 3.33], acc_med=0.4088
+  prompts (>=1K): [(2777, 803.8, 3454.8), (21658, 6096.7, 3552.4)]
+  graphs reused max=1282, reallocs last=(0, 0)
+  nvidia-smi used/free: 23622 MiB, 511 MiB
+  vram_peak_mib=23610 (23.06 GiB)
+  gp0: 384 tok, 130.36 tok/s, draft 259/619
+  gp1: 384 tok, 122.32 tok/s, draft 251/657
+  gp2: 384 tok, 115.05 tok/s, draft 243/694
+  gp3: 384 tok, 121.15 tok/s, draft 249/667
+  gp4: 384 tok, 126.09 tok/s, draft 255/628
+  gp5: 384 tok, 146.17 tok/s, draft 273/549
+  GREEDY_MEDIAN: 124.20 tok/s
+=== START f8-ctl-1 15:00:13 ===
+=== DONE f8-ctl-1 15:01:15 ===
+ "startup_s": 4.3,
+ "ttft_short_ms": 102.9,
+ "c1_decode": 126.84,
+ "c2_aggregate": 194.99,
+ "prefill_4096": 3504.5,
+ "prefill_32768": 3527.6,
+ "ok": true,
+ "mem_peak_gib": 26.15,
+ "flags": []
+  c1 (6): tg_med=126.03, step_ms_med=23.89 [23.91, 23.97, 23.84, 23.87, 23.94, 23.87], mean_len_med=3.03 [3.12, 2.97, 3.21, 2.57, 3.08, 2.7], acc_med=0.3384
+  c2 (2): tg_med=109.63, step_ms_med=27.03 [27.18, 26.88], mean_len_med=2.97 [3.15, 2.79], acc_med=0.3298
+  prompts (>=1K): [(2777, 805.8, 3446.2), (21658, 6098.4, 3551.4)]
+  graphs reused max=1194, reallocs last=(0, 0)
+  nvidia-smi used/free: 23622 MiB, 511 MiB
+  vram_peak_mib=23610 (23.06 GiB)
+  gp0: 384 tok, 127.56 tok/s, draft 258/748
+  gp1: 384 tok, 126.70 tok/s, draft 257/751
+  gp2: 384 tok, 117.13 tok/s, draft 246/814
+  gp3: 384 tok, 122.40 tok/s, draft 252/781
+  gp4: 384 tok, 131.48 tok/s, draft 261/716
+  gp5: 384 tok, 146.41 tok/s, draft 274/651
+  GREEDY_MEDIAN: 127.13 tok/s
+=== START f8-nmax7 15:01:15 ===
+=== DONE f8-nmax7 15:02:17 ===
+ "startup_s": 4.3,
+ "ttft_short_ms": 101.2,
+ "c1_decode": 126.37,
+ "c2_aggregate": 182.74,
+ "prefill_4096": 3497.6,
+ "prefill_32768": 3526.8,
+ "ok": true,
+ "mem_peak_gib": 26.21,
+ "flags": []
+  c1 (6): tg_med=125.56, step_ms_med=24.11 [24.15, 24.15, 24.19, 24.08, 23.91, 23.95], mean_len_med=3.01 [3.5, 3.28, 2.62, 2.47, 3.19, 2.83], acc_med=0.2909
+  c2 (2): tg_med=104.15, step_ms_med=27.39 [27.61, 27.17], mean_len_med=2.86 [3.09, 2.63], acc_med=0.2673
+  prompts (>=1K): [(2777, 808.4, 3435.3), (21658, 6099.4, 3550.8)]
+  graphs reused max=1191, reallocs last=(0, 0)
+  nvidia-smi used/free: 23624 MiB, 509 MiB
+  vram_peak_mib=23618 (23.06 GiB)
+  gp0: 384 tok, 128.77 tok/s, draft 259/864
+  gp1: 384 tok, 130.68 tok/s, draft 261/847
+  gp2: 384 tok, 115.81 tok/s, draft 246/948
+  gp3: 384 tok, 121.94 tok/s, draft 253/902
+  gp4: 384 tok, 134.11 tok/s, draft 264/812
+  gp5: 384 tok, 150.89 tok/s, draft 278/730
+  GREEDY_MEDIAN: 129.73 tok/s
+=== START f8-gopt 15:02:17 ===
+=== DONE f8-gopt 15:05:51 ===
+ "startup_s": 4.2,
+ "ttft_short_ms": 104.5,
+ "c1_decode": 82.72,
+ "c2_aggregate": 139.95,
+ "prefill_4096": 3459.9,
+ "prefill_32768": 3518.7,
+ "ok": true,
+ "mem_peak_gib": 29.89,
+ "flags": []
+  c1 (6): tg_med=104.67, step_ms_med=39.50 [23.76, 23.73, 23.86, 744.69, 55.14, 55.28], mean_len_med=3.04 [3.38, 2.7, 2.29, 2.68, 7.0, 3.6], acc_med=0.3421
+  c2 (4): tg_med=85.69, step_ms_med=34.45 [56.97, 35.34, 33.15, 33.56], mean_len_med=2.87 [6.89, 2.43, 2.65, 3.08], acc_med=0.3118
+  prompts (>=1K): [(300075, 145408.1, 2063.7), (2777, 817.9, 3395.4), (21658, 6108.4, 3545.6)]
+  graphs reused max=1091, reallocs last=(0, 0)
+  nvidia-smi used/free: 23630 MiB, 503 MiB
+  vram_peak_mib=23620 (23.07 GiB)
+  gp0: 384 tok, 128.69 tok/s, draft 258/748
+  gp1: 384 tok, 127.30 tok/s, draft 257/751
+  gp2: 384 tok, 117.46 tok/s, draft 246/814
+  gp3: 384 tok, 122.60 tok/s, draft 252/781
+  gp4: 384 tok, 132.17 tok/s, draft 261/716
+  gp5: 384 tok, 146.95 tok/s, draft 274/651
+  GREEDY_MEDIAN: 128.00 tok/s
+=== START b6bs-kv-q40-786k-ub1024 15:05:51 ===
+=== DONE b6bs-kv-q40-786k-ub1024 15:06:55 ===
+ "startup_s": 4.4,
+ "ttft_short_ms": 105.1,
+ "c1_decode": 116.78,
+ "c2_aggregate": 191.82,
+ "prefill_4096": 3553.8,
+ "prefill_32768": 3526.2,
+ "ok": true,
+ "mem_peak_gib": 24.79,
+ "flags": []
+  c1 (6): tg_med=116.08, step_ms_med=24.26 [24.25, 24.3, 24.36, 24.24, 24.23, 24.28], mean_len_med=2.83 [3.08, 2.89, 2.22, 2.55, 3.25, 2.76], acc_med=0.3059
+  c2 (2): tg_med=113.01, step_ms_med=27.50 [27.36, 27.64], mean_len_med=3.12 [2.93, 3.3], acc_med=0.3529
+  prompts (>=1K): [(2777, 799.1, 3475.2), (21658, 6104.7, 3547.8)]
+  graphs reused max=1254, reallocs last=(0, 0)
+  nvidia-smi used/free: 22350 MiB, 1783 MiB
+  vram_peak_mib=23632 (23.08 GiB)
+  gp0: 384 tok, 136.04 tok/s, draft 267/692
+  gp1: 384 tok, 145.56 tok/s, draft 274/653
+  gp2: 384 tok, 118.42 tok/s, draft 249/797
+  gp3: 384 tok, 106.69 tok/s, draft 234/881
+  gp4: 384 tok, 146.72 tok/s, draft 275/639
+  gp5: 384 tok, 146.29 tok/s, draft 275/645
+  GREEDY_MEDIAN: 140.80 tok/s
+QUEUE_COMPLETE f8-nmax5 f8-ctl-1 f8-nmax7 f8-gopt b6bs-kv-q40-786k-ub1024

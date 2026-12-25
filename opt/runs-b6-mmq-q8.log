@@ -1,0 +1,32 @@
+14:22:24 healthy after 4.2 s
+14:22:52 c1 median 117.83 [117.44, 112.8, 118.22, 101.07, 136.99, 123.88]
+14:22:57 c2 aggregate 192.85
+14:22:58 prefill ~4096 3441.0 tok/s over 2922 tokens
+14:23:04 prefill ~32768 3480.1 tok/s over 21658 tokens
+{
+ "name": "b6-mmq-q8",
+ "time": "2026-12-25T14:22:19",
+ "startup_s": 4.2,
+ "ttft_short_ms": 103.1,
+ "c1_decode": 117.83,
+ "c1_all": [
+  117.44,
+  112.8,
+  118.22,
+  101.07,
+  136.99,
+  123.88
+ ],
+ "c2_aggregate": 192.85,
+ "c2_per_stream": [
+  104.52,
+  98.26
+ ],
+ "prefill_4096": 3441.0,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3480.1,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.07,
+ "flags": []
+}

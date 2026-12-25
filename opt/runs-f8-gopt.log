@@ -1,0 +1,32 @@
+15:02:22 healthy after 4.2 s
+15:05:18 c1 median 82.72 [143.02, 114.22, 96.26, 3.59, 66.21, 69.18]
+15:05:25 c2 aggregate 139.95
+15:05:26 prefill ~4096 3459.9 tok/s over 2922 tokens
+15:05:32 prefill ~32768 3518.7 tok/s over 21658 tokens
+{
+ "name": "f8-gopt",
+ "time": "2026-12-25T15:02:17",
+ "startup_s": 4.2,
+ "ttft_short_ms": 104.5,
+ "c1_decode": 82.72,
+ "c1_all": [
+  143.02,
+  114.22,
+  96.26,
+  3.59,
+  66.21,
+  69.18
+ ],
+ "c2_aggregate": 139.95,
+ "c2_per_stream": [
+  92.2,
+  80.23
+ ],
+ "prefill_4096": 3459.9,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3518.7,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 29.89,
+ "flags": []
+}

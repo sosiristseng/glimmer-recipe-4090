@@ -1,0 +1,32 @@
+15:10:19 healthy after 3.2 s
+15:10:45 c1 median 124.79 [137.75, 132.03, 117.55, 110.3, 135.21, 115.96]
+15:10:50 c2 aggregate 200.09
+15:10:51 prefill ~4096 3453.9 tok/s over 2922 tokens
+15:10:57 prefill ~32768 3515.9 tok/s over 21658 tokens
+{
+ "name": "f8-iq3s-nmax6-gopt",
+ "time": "2026-12-25T15:10:15",
+ "startup_s": 3.2,
+ "ttft_short_ms": 97.4,
+ "c1_decode": 124.79,
+ "c1_all": [
+  137.75,
+  132.03,
+  117.55,
+  110.3,
+  135.21,
+  115.96
+ ],
+ "c2_aggregate": 200.09,
+ "c2_per_stream": [
+  107.32,
+  108.25
+ ],
+ "prefill_4096": 3453.9,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3515.9,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 22.67,
+ "flags": []
+}

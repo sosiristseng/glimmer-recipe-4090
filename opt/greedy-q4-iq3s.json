@@ -1,0 +1,59 @@
+{
+  "median_tps": 132.16,
+  "results": [
+    {
+      "prompt": 0,
+      "tokens": 384,
+      "tps": 130.54,
+      "pred_ms": 2933.9,
+      "draft_n": 770,
+      "draft_acc": 254,
+      "text": "Write a Python implementation of an LRU cache with O(1) get and put, with docstrings and tests.\n\nWe need to produce Python implementation. Probably provide code block. With docstrings and tests.\n\nUser request simple. Should deliver implementation.\n\nWe should think about best practices: Use OrderedDict or doubly linked list + hash map. O(1) get and put. Provide class LRUCache.\n\nShould include docstrings. Tests: unittest or pytest style? Probably provide tests using unittest.\n\nShould be thorough: capacity, get returns -1 if not present? Or None? Common LeetCode spec: get returns -1. But Pythonic maybe return None? Need decide. Could document. Many implementations return -1. Safer to follow LeetCode convention? Or return None? Let's think.\n\nUser just says LRU cache with O(1) get and put. Could choose return None for missing, or -1. Might provide parameter? Better to document clearly. Many tutorials use -1. But Pythonic would be None. Could support both? Let's choose -1 to match classic problem, but also mention? Or choose None and document.\n\nCheck typical expectations: If tests hidden? This is just user prompt, not automated grading? Probably they want code output. No hidden tests run by system? Might be evaluation by human? We should provide robust implementation.\n\nBetter to implement using OrderedDict which is O(1) move_to_end and popitem(last=False). That's simplest and idiomatic Python. However some might want manual doubly linked list to demonstrate O(1). OrderedDict is still O(1). Provide that.\n\nAlternatively implement custom doubly linked list + dict for educational value. That demonstrates true O(1) without relying on OrderedDict trick. Which is better?\n\nProbably provide doubly linked list implementation as it's classic interview. But OrderedDict is cleaner, less bug prone.\n\nWe can"
+    },
+    {
+      "prompt": 1,
+      "tokens": 384,
+      "tps": 133.78,
+      "pred_ms": 2862.9,
+      "draft_n": 749,
+      "draft_acc": 257,
+      "text": "We need to explain, step by step, how TCP congestion control works, including slow start and fast recovery.\n\nWe need to produce answer. Probably detailed explanation. Should be step by step. Include concepts: congestion window (cwnd), receive window (rwnd), slow start, congestion avoidance, AIMD, triple duplicate ACK, fast retransmit, fast recovery, ssthresh, etc. Possibly mention TCP Reno, Tahoe, Cubic, BBR? Probably focus on classic Reno.\n\nUser wants explain step by step. Should be pedagogical.\n\nProbably structure:\n\n- Why congestion control needed\n- Key variables: cwnd, ssthresh, rwnd, flight size\n- Sender loop\n- Slow start phase\n- Congestion avoidance phase\n- Loss detection: timeout vs duplicate ACKs\n- Fast retransmit and fast recovery\n- Timeout recovery\n- Diagram / example timeline\n- Differences between slow start and fast recovery\n- Modern variants brief\n\nMake step by step.\n\nProbably include formulas: cwnd growth exponential vs additive.\n\nSlow start: cwnd +=1 per ACK, doubles per RTT. Until ssthresh.\n\nCongestion avoidance: cwnd += 1/cwnd per ACK, +1 per RTT.\n\nWhen loss: ssthresh = cwnd/2, cwnd = ssthresh (or 1 for timeout).\n\nFast recovery: upon 3 dup ACKs, retransmit, set ssthresh = cwnd/2, cwnd = ssthresh + 3 (inflate), then per dup ACK cwnd++, per ACK cwnd-- and send new data, exit when new ACK.\n\nNeed explain why 3 dup ACKs indicates loss not reordering.\n\nExplain fast recovery vs slow start: fast recovery is not exponential; it's linear recovery, deflate.\n\nExplain timeout: cwnd=1, ssthresh = cwnd/2 (old"
+    },
+    {
+      "prompt": 2,
+      "tokens": 384,
+      "tps": 127.84,
+      "pred_ms": 2995.9,
+      "draft_n": 782,
+      "draft_acc": 251,
+      "text": "We need to write a short story about 600 words about a lighthouse keeper who finds a message in a bottle.\n\nWe need to consider: about 600 words. Probably aim for 550-650 words. Should be short story. Probably need to count words? We should aim roughly 600. Not exact? \"about 600 words\" - likely acceptable range 550-650. Better to aim ~600. Let's draft story ~600 words.\n\nWe need to be careful: The user request is simple. No disallowed content. It's fine.\n\nWe should write story. Probably first person? Third person? Lighthouse keeper finds message in a bottle.\n\nMake it engaging. Possibly twist: message is from future? Or from shipwreck? Or from someone asking help? Or message from himself? Classic trope.\n\nMake it about 600 words. Let's draft and count roughly.\n\nWe need to ensure word count. Let's draft story, then count mentally? We can approximate. Better to write ~600 words, maybe 580-620.\n\nLet's draft:\n\nTitle? Possibly \"The Bottle at Gull Rock\"\n\nCharacters: Elias Thorne, keeper for 30 years at Gull Rock Lighthouse, off coast of ... Maine? Cornwall? Let's pick fictional island.\n\nStory: Storm, finds bottle washed ashore. Message dated... It's from a ship that sank 40 years ago? Or from a girl? Or from himself written 20 years ago?\n\nBetter twist: Message is from his late wife? Or from a young sailor asking for light?\n\nLet's think of compelling arc: Keeper lonely, finds bottle with message from a ship captain who died, but message says \"If you find this, the light failed...\" Hmm.\n\nAlternative: Message is from a child who fell? No.\n\nClassic: Message in bottle from himself, written when he was young, predicting... Or message from future self warning"
+    },
+    {
+      "prompt": 3,
+      "tokens": 384,
+      "tps": 107.55,
+      "pred_ms": 3561.3,
+      "draft_n": 935,
+      "draft_acc": 226,
+      "text": "We need to compare B-trees and LSM-trees for a write-heavy database workload. Use a table and give a recommendation.\n\nWe need to answer. Probably need to discuss characteristics: structure, write amplification, read amplification, space amplification, compaction, concurrency, durability, etc.\n\nUser wants table and recommendation.\n\nWe should provide thorough comparison.\n\nProbably need to consider B-tree: in-place updates, page-based, random I/O, B+ tree, leaf pages, internal nodes, split, etc. LSM-tree: log-structured merge tree, memtable + SSTables, immutable, append-only, write-ahead log, compaction.\n\nWrite-heavy workload: LSM-trees generally better.\n\nBut need nuance: B-trees better for point lookups, range scans, low read latency, transactional, secondary indexes, etc. LSM better for high throughput writes, append-heavy, etc.\n\nProvide table with dimensions: Write path, Read path, Write amplification, Read amplification, Space amplification, Update semantics, Concurrency, Compaction / maintenance, Latency characteristics, Durability, Best for...\n\nRecommendation: For write-heavy, choose LSM-tree (e.g., RocksDB, LevelDB, Cassandra, ScyllaDB, HBase). Unless need strong consistency, range scans, secondary indexes, ACID transactions, then B-tree (Postgres, InnoDB, SQLite).\n\nMaybe discuss hybrid? Some systems use B-tree for primary, LSM for...\n\nAlso discuss write-heavy definition: writes >> reads, inserts, updates, deletes.\n\nNeed to consider modern SSDs, etc.\n\nProbably also mention write amplification: B-tree has random writes, page splits, but LSM has compaction write amplification but sequential writes.\n\nRead amplification: LSM needs check multiple levels, bloom filters help. B-tree O(log n) single path.\n\nSpace amplification: LSM tombstones, duplicates across levels until compaction. B-tree page utilization"
+    },
+    {
+      "prompt": 4,
+      "tokens": 384,
+      "tps": 134.08,
+      "pred_ms": 2856.4,
+      "draft_n": 746,
+      "draft_acc": 257,
+      "text": "We need to write a bash script that backs up a directory to a timestamped tar.gz and keeps only the last 7 backups.\n\nProbably user wants script. Provide script. Should be robust. Probably ask? No, just provide script.\n\nWe should consider best practices: set -euo pipefail, variables, usage, check source exists, create backup dir, timestamp, tar -czf, prune old backups.\n\nKeep only last 7 backups. Need to sort by timestamp. Use ls -t or find.\n\nPotential pitfalls: filenames pattern backup-YYYYMMDD-HHMMSS.tar.gz\n\nPruning: list files sorted, if count >7 delete oldest.\n\nUse: ls -1t \"$BACKUP_DIR\"/backup-*.tar.gz | tail -n +8 | xargs -r rm -f\n\nBut ls -t sorting? Better use find + sort.\n\nAlternative robust: mapfile -t backups < <(find \"$BACKUP_DIR\" -maxdepth 1 -type f -name 'backup-*.tar.gz' -printf '%T@ %p\\n' | sort -n | cut -d' ' -f2-)\n\nThen if >7, delete first n-7.\n\nAlso handle arguments: $1 source, $2 dest default ./backups\n\nMake script executable.\n\nProbably provide explanation, usage.\n\nUser prompt simple. Provide script.\n\nShould we make it generic? Possibly include defaults: SOURCE_DIR=\"${1:-$HOME/data}\" DEST_DIR=\"${2:-$HOME/backups}\" RETENTION=7\n\nUse tar -czf \"$BACKUP_FILE\" -C \"$(dirname \"$SOURCE_DIR\")\" \"$(basename \"$SOURCE_DIR\")\"\n\nThat preserves structure.\n\nCheck if source exists and is directory.\n\nTimestamp: date +\"%Y%m%d-%H%M%S\"\n\nAdd logging echo.\n\nMake script file backup.sh\n\nProbably provide complete code"
+    },
+    {
+      "prompt": 5,
+      "tokens": 384,
+      "tps": 134.89,
+      "pred_ms": 2839.3,
+      "draft_n": 735,
+      "draft_acc": 258,
+      "text": "We need to respond to user request: Summarise the causes and consequences of the 1929 stock market crash in five paragraphs.\n\nWe need to produce five paragraphs. Probably exactly five paragraphs. Need to be careful: Paragraph separation by blank line. Must ensure exactly five paragraphs. Not more, not less. Probably avoid bullet points? Bullet points might count as paragraphs? Safer to write five distinct paragraphs of prose.\n\nWe need to summarise causes and consequences. Probably paragraph 1: context / background. Paragraph 2: causes - speculation, margin buying, overvaluation. Paragraph 3: causes - structural weaknesses, banks, etc. Paragraph 4: immediate crash events Oct 1929. Paragraph 5: consequences - Great Depression, etc.\n\nOr distribute causes in first 2-3 paragraphs, consequences in last 2-3.\n\nNeed to ensure exactly five paragraphs. Must not accidentally add extra paragraph via intro like \"Here is...\" That would count as paragraph. So start directly with first paragraph.\n\nMake sure not to have line breaks that create extra paragraphs? Typically paragraph separated by double newline. Single newline within paragraph is okay? Safer to use double newline between paragraphs, and no extra leading/trailing blank lines? Probably fine.\n\nWe must ensure content accurate.\n\nCauses:\n\n- Post-WWI boom, rapid industrialization, consumer credit, installment buying.\n- Stock market speculation: margin buying (borrow 10% down), brokers loans, easy credit.\n- Overvaluation: stocks priced on optimism, dividends, earnings not sustainable. Dow Jones Industrial Average rose from ~100 in 1921 to 381 in Sept 1929.\n- Weak fundamentals: agricultural depression since mid-1920s, uneven income distribution, overproduction, declining purchasing power, corporate mergers, holding companies.\n- Banking fragility: many small banks, no federal deposit insurance, pyramiding, speculative loans"
+    }
+  ]
+}

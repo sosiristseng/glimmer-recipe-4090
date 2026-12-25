@@ -1,0 +1,32 @@
+14:16:49 healthy after 4.3 s
+14:17:19 c1 median 100.12 [111.27, 99.29, 100.19, 95.65, 130.41, 100.04]
+14:17:26 c2 aggregate 163.22
+14:17:26 prefill ~4096 3457.5 tok/s over 2922 tokens
+14:17:33 prefill ~32768 3470.4 tok/s over 21658 tokens
+{
+ "name": "ctl-3",
+ "time": "2026-12-25T14:16:44",
+ "startup_s": 4.3,
+ "ttft_short_ms": 101.7,
+ "c1_decode": 100.12,
+ "c1_all": [
+  111.27,
+  99.29,
+  100.19,
+  95.65,
+  130.41,
+  100.04
+ ],
+ "c2_aggregate": 163.22,
+ "c2_per_stream": [
+  90.27,
+  83.6
+ ],
+ "prefill_4096": 3457.5,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3470.4,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.21,
+ "flags": []
+}
