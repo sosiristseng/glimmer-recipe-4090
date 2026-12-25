@@ -1,10 +1,9 @@
-# Muse Glimmer 1.5 with llama.cpp (RTX 4090)
+# Muse Glimmer 1.5 with Unsloth GGUF weights (RTX 4090)
 
 This Compose project serves **Muse Glimmer 1.5 30B** with the
-`ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` **IQ3_S** quant through
-llama.cpp. It uses the CUDA 13 server image, DFlash speculative decoding, Q8_0
-KV caches, and a CPU-offloaded vision projector (`mmproj`) on an NVIDIA RTX
-4090 (24 GB).
+`unsloth/Muse-Glimmer-1.5-30B-GGUF` **UD-Q4_K_XL** quant through llama.cpp.
+It uses the CUDA 13 server image, DFlash speculative decoding, Q8_0 KV caches,
+and a CPU-offloaded vision projector (`mmproj`) on an NVIDIA RTX 4090 (24 GB).
 
 ## Start
 
@@ -21,16 +20,14 @@ in `.env`. Compose passes `HF_TOKEN` to both services, though this public
 repository can also be downloaded without one.
 
 With the defaults in `.env.example`, the downloader fetches these files into
-`./models` from `ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF`:
+`./models` from `unsloth/Muse-Glimmer-1.5-30B-GGUF`:
 
-- `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf` (about 13.4 GB)
-- `dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf` (about 1.9 GB)
+- `Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf` (about 15.7 GB)
+- `dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf` (about 1.9 GB)
 - `mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf` (about 2.1 GB)
 
 The server starts after the downloads finish and listens on
-**http://&lt;this-machine-ip&gt;:8080** (and on localhost). The built-in web UI
-is disabled with `--no-ui`; use the OpenAI-compatible API under `/v1` (model
-alias: `muse-glimmer-1.5`).
+**http://&lt;this-machine-ip&gt;:8080** (and on localhost).
 
 ## Configuration
 
@@ -39,13 +36,13 @@ Variables are read from `.env`, with fallback defaults in `docker-compose.yml`:
 | Variable | `.env.example` | Compose default | Purpose |
 | --- | --- | --- | --- |
 | `HF_TOKEN` | empty | empty | Optional Hugging Face token |
-| `REPO` | `ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` | — | Hugging Face repo ID |
-| `MODEL` | `Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf` | — | Target model GGUF |
-| `DRAFT` | `dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf` | — | DFlash draft model GGUF |
+| `REPO` | `unsloth/Muse-Glimmer-1.5-30B-GGUF` | — | Hugging Face repo ID |
+| `MODEL` | `Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf` | — | Target model GGUF |
+| `DRAFT` | `dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf` | — | DFlash draft model GGUF |
 | `MMPROJ` | `mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf` | — | Vision projector GGUF |
-| `KV_POOL` | `1048576` | `524288` | Shared unified KV cache pool (`-c`) |
+| `KV_POOL` | `746496` | `524288` | Shared unified KV cache pool (`-c`) |
 | `CONTEXT` | `393216` | `524288` | Per-slot context cap (`--kv-unified-per-slot`) |
-| `SLOTS` | `4` | `2` | Parallel slots (`--parallel`) |
+| `SLOTS` | `2` | `2` | Parallel slots (`--parallel`) |
 
 > Note: Set `KV_POOL` at least as large as `CONTEXT` if you want a slot to use
 > the full `CONTEXT` value; otherwise it is bounded by `-c` (`KV_POOL`).
@@ -62,12 +59,12 @@ Variables are read from `.env`, with fallback defaults in `docker-compose.yml`:
   `--fit off`, `-b 2048`, `-ub 512`, and `shm_size: 32g`.
 - **Chat & sampling:** `--jinja` chat templating enabled; defaults set to
   temperature `1.0`, top-p `0.95`, and top-k `64`.
-- **4-slot RTX 4090 tuning:** `.env.example` sets `KV_POOL=1048576`
-  (matching the model's training context limit), `CONTEXT=393216`, and
-  `SLOTS=4`. A slightly larger pool (`KV_POOL=1152000`, `CONTEXT=393216`,
-  `SLOTS=4`) was also observed running at `23,538 MiB` used (~`595 MiB` free)
-  on a 24 GB RTX 4090, though startup logs warn when `KV_POOL` exceeds
-  `1048576`.
+- **RTX 4090 memory tuning:** `.env.example` sets `KV_POOL=746496`,
+  `CONTEXT=393216`, and `SLOTS=2`. With the Unsloth `UD-Q4_K_XL` target,
+  DFlash `Q4_K_M` draft, and CPU-offloaded projector, a startup measurement
+  showed `23,430 MiB` used and `703 MiB` free on the 24,564 MiB GPU. The
+  previous `KV_POOL=786432` setting left only `355 MiB` free. These are idle
+  startup measurements; inference can require additional memory.
 
 ## Common commands
 
@@ -98,4 +95,4 @@ control before exposing it to untrusted networks.
 - `models/` — downloaded GGUF files (created on first run, gitignored)
 
 Model files are fetched from
-https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF.
+https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF.
