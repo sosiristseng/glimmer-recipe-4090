@@ -40,10 +40,10 @@ Variables are read from `.env`, with fallback defaults in `docker-compose.yml`:
 | `MODEL` | `Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf` | — | Target model GGUF |
 | `DRAFT` | `dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf` | — | DFlash draft model GGUF |
 | `MMPROJ` | `mmproj-Muse-Glimmer-1.5-30B-Q8_0.gguf` | — | Vision projector GGUF |
-| `CONTEXT_LENGTH` | `1048576` | `1048576` | Total context length (`-c`), split evenly across `SLOTS` with `--no-kv-unified` (`1048576 / 2 = 524288` per slot) |
+| `CONTEXT_LENGTH` | `1179648` | `1179648` | Total context length (`-c`), split evenly across `SLOTS` with `--no-kv-unified` (`1179648 / 3 = 393216` per slot) |
 | `KV_TYPE` | `q4_1` | `q4_1` | Global full-attention KV cache type (`--cache-type-k/v`) |
 | `KV_TYPE_SWA` | `f16` | `f16` | SWA layer KV cache type (`--cache-type-k/v-swa`) |
-| `SLOTS` | `2` | `2` | Parallel slots (`--parallel`) |
+| `SLOTS` | `3` | `3` | Parallel slots (`--parallel`) |
 | `N_DRAFT` | `7` | `7` | DFlash speculative draft tokens (`--spec-draft-n-max`) |
 
 > Note: With `--no-kv-unified`, llama.cpp gives each slot its own fixed KV
@@ -59,14 +59,14 @@ Variables are read from `.env`, with fallback defaults in `docker-compose.yml`:
 - **KV cache & batching:** Non-unified KV cache (`--no-kv-unified`), splitting
   `-c` (`CONTEXT_LENGTH`) evenly across `SLOTS`, with PR #35154 split KV types
   (`q4_1` on the 13 global layers, `f16` on the 39 SWA layers, `q8_0` on the
-  DFlash draft model), Flash Attention (`-fa on`), `--fit off`, `-b 1024`,
-  `-ub 1024`, and `shm_size: 32g`.
+  DFlash draft model), Flash Attention (`-fa on`), `--fit off`, `-b 512`,
+  `-ub 512`, and `shm_size: 32g`.
 - **Chat & sampling:** `--jinja` chat templating enabled; defaults set to
   temperature `1.0`, top-p `0.95`, and top-k `64`.
-- **RTX 4090 memory tuning:** `.env.example` sets `CONTEXT_LENGTH=1048576`
-  and `SLOTS=2` (`524,288` tokens/slot) with `-b 1024 -ub 1024` and
+- **RTX 4090 memory tuning:** `.env.example` sets `CONTEXT_LENGTH=1179648`
+  and `SLOTS=3` (`393,216` tokens/slot) with `-b 512 -ub 512` and
   `UD-IQ4_XS`. On a 24,564 MiB RTX 4090 (24,133 MiB usable), this measured
-  `23,528 MiB` used and `605 MiB` free at peak during benchmarking.
+  `23,424 MiB` used and `709 MiB` free under 3 concurrent tasks.
 
 ## Common commands
 

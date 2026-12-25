@@ -1,0 +1,32 @@
+23:10:30 healthy after 4.4 s
+23:10:56 c1 median 120.94 [125.28, 123.08, 118.81, 108.26, 154.48, 117.45]
+23:11:02 c2 aggregate 173.04
+23:11:03 prefill ~4096 3367.1 tok/s over 2922 tokens
+23:11:09 prefill ~32768 3458.7 tok/s over 21658 tokens
+{
+ "name": "iq4xs-nouni-512k-b1024-ub1024-nd7-s2-ctl1",
+ "time": "2026-12-25T23:10:25",
+ "startup_s": 4.4,
+ "ttft_short_ms": 109.5,
+ "c1_decode": 120.94,
+ "c1_all": [
+  125.28,
+  123.08,
+  118.81,
+  108.26,
+  154.48,
+  117.45
+ ],
+ "c2_aggregate": 173.04,
+ "c2_per_stream": [
+  94.94,
+  95.94
+ ],
+ "prefill_4096": 3367.1,
+ "prefill_4096_tokens": 2922,
+ "prefill_32768": 3458.7,
+ "prefill_32768_tokens": 21658,
+ "ok": true,
+ "mem_peak_gib": 26.3,
+ "flags": []
+}

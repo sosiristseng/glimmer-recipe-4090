@@ -7,3 +7,39 @@ ND= 3 | c1=112.37 tok/s (step=23.54ms len=2.649 acc=0.5460) | c2_eval=182.99 c2_
   LOG c1(6): tg=112.37 step=23.34ms len=2.635 acc=0.5461 | c2(6): tg=94.22 step=27.94ms len=2.630 acc=0.5453 | peak=23508MiB free=625MiB
 === DONE iq4xs-nouni-512k-b1024-ub1024-nd3 23:00:57 ===
 === START iq4xs-nouni-512k-b1024-ub1024-nd4 (N_DRAFT=4) 23:00:57 ===
+ND= 4 | c1=119.05 tok/s (step=23.95ms len=2.863 acc=0.4622) | c2_eval=190.68 c2_sum=192.74 c2_wall=181.39 (step=30.14ms len=2.920 acc=0.4773)
+  LOG c1(6): tg=119.05 step=23.81ms len=2.845 acc=0.4623 | c2(6): tg=96.37 step=29.92ms len=2.905 acc=0.4774 | peak=23532MiB free=601MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd4 23:01:37 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd5 (N_DRAFT=5) 23:01:37 ===
+ND= 5 | c1=124.34 tok/s (step=24.13ms len=3.007 acc=0.3979) | c2_eval=192.59 c2_sum=193.31 c2_wall=183.22 (step=30.57ms len=2.968 acc=0.3911)
+  LOG c1(6): tg=124.34 step=23.98ms len=2.985 acc=0.3979 | c2(6): tg=96.66 step=30.31ms len=2.955 acc=0.3911 | peak=23492MiB free=641MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd5 23:02:16 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd6 (N_DRAFT=6) 23:02:16 ===
+ND= 6 | c1=115.67 tok/s (step=24.38ms len=3.089 acc=0.3466) | c2_eval=121.59 c2_sum=138.90 c2_wall= 85.38 (step=45.09ms len=3.088 acc=0.3458)
+  LOG c1(6): tg=115.88 step=24.14ms len=3.075 acc=0.3466 | c2(8): tg=69.45 step=53.06ms len=3.100 acc=0.3524 | peak=23564MiB free=569MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd6 23:05:51 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd8 (N_DRAFT=8) 23:05:51 ===
+ND= 8 | c1=115.84 tok/s (step=26.66ms len=3.085 acc=0.2586) | c2_eval=184.78 c2_sum=193.57 c2_wall=176.16 (step=31.68ms len=3.033 acc=0.2518)
+  LOG c1(6): tg=115.84 step=26.29ms len=3.055 acc=0.2586 | c2(6): tg=94.83 step=31.42ms len=2.995 acc=0.2518 | peak=23546MiB free=587MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd8 23:06:32 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd9 (N_DRAFT=9) 23:06:32 ===
+ND= 9 | c1=115.92 tok/s (step=26.76ms len=3.101 acc=0.2315) | c2_eval=186.93 c2_sum=198.83 c2_wall=178.10 (step=32.29ms len=3.181 acc=0.2409)
+  LOG c1(6): tg=115.92 step=26.34ms len=3.065 acc=0.2315 | c2(6): tg=99.41 step=32.08ms len=3.155 acc=0.2409 | peak=23548MiB free=585MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd9 23:07:11 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd10 (N_DRAFT=10) 23:07:11 ===
+ND=10 | c1=114.34 tok/s (step=27.02ms len=3.080 acc=0.2061) | c2_eval=180.54 c2_sum=191.81 c2_wall=172.27 (step=32.67ms len=3.153 acc=0.2123)
+  LOG c1(6): tg=114.34 step=26.51ms len=3.040 acc=0.2061 | c2(6): tg=95.95 step=32.07ms len=3.085 acc=0.2123 | peak=23550MiB free=583MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd10 23:07:52 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd12 (N_DRAFT=12) 23:07:52 ===
+ND=12 | c1=115.42 tok/s (step=27.24ms len=3.151 acc=0.1770) | c2_eval=171.92 c2_sum=172.03 c2_wall=164.40 (step=38.32ms len=3.304 acc=0.1897)
+  LOG c1(6): tg=115.42 step=26.75ms len=3.095 acc=0.1771 | c2(6): tg=86.02 step=37.47ms len=3.240 acc=0.1897 | peak=23542MiB free=591MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd12 23:08:33 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd15 (N_DRAFT=15) 23:08:33 ===
+ND=15 | c1=114.89 tok/s (step=27.80ms len=3.188 acc=0.1442) | c2_eval=172.74 c2_sum=193.83 c2_wall=165.03 (step=39.20ms len=3.622 acc=0.1729)
+  LOG c1(6): tg=114.89 step=27.12ms len=3.130 acc=0.1442 | c2(6): tg=91.08 step=38.56ms len=3.540 acc=0.1729 | peak=23516MiB free=617MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd15 23:09:13 ===
+=== START iq4xs-nouni-512k-b1024-ub1024-nd7-ctl2 (N_DRAFT=7) 23:09:13 ===
+ND= 7 | c1=128.03 tok/s (step=24.30ms len=3.120 acc=0.3012) | c2_eval=193.06 c2_sum=199.73 c2_wall=183.71 (step=31.02ms len=3.079 acc=0.2953)
+  LOG c1(6): tg=128.03 step=24.12ms len=3.100 acc=0.3012 | c2(6): tg=99.87 step=30.77ms len=3.055 acc=0.2953 | peak=23542MiB free=591MiB
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd7-ctl2 23:09:51 ===
+NDRAFT_SWEEP_COMPLETE

@@ -1,0 +1,107 @@
+{
+  "idle_before": "23312 MiB, 821 MiB",
+  "idle_after": "23424 MiB, 709 MiB",
+  "peak_used_mib": 23424,
+  "min_free_mib": 709,
+  "samples": 37,
+  "short": {
+    "label": "c3_short",
+    "wall_s": 4.84,
+    "eval_agg": 255.34,
+    "sum_tps": 266.3,
+    "streams": [
+      {
+        "prompt_tokens": 176,
+        "prompt_ms": 252.8,
+        "prompt_tps": 696.3,
+        "tokens": 384,
+        "pred_ms": 4183.4,
+        "tps": 91.55,
+        "draft_n": 818,
+        "draft_acc": 266,
+        "wall_s": 4.44,
+        "text_head": "We need to write Python implementation of LRU cache with O(1) get and put, with docstrings and tests.\n\nProbably need to provide code. Likely user wants implementation. Should be thorough.\n\nWe should p",
+        "text_full_len": 1648,
+        "has_marker": null
+      },
+      {
+        "prompt_tokens": 171,
+        "prompt_ms": 264.0,
+        "prompt_tps": 647.6,
+        "tokens": 384,
+        "pred_ms": 4262.0,
+        "tps": 89.86,
+        "draft_n": 825,
+        "draft_acc": 264,
+        "wall_s": 4.59,
+        "text_head": "We need to explain, step by step, how TCP congestion control works, including slow start and fast recovery.\n\nWe need to produce explanation. Probably user wants detailed explanation. Should be step by",
+        "text_full_len": 1671,
+        "has_marker": null
+      },
+      {
+        "prompt_tokens": 176,
+        "prompt_ms": 264.1,
+        "prompt_tps": 666.5,
+        "tokens": 384,
+        "pred_ms": 4511.6,
+        "tps": 84.89,
+        "draft_n": 889,
+        "draft_acc": 254,
+        "wall_s": 4.84,
+        "text_head": "We need to compare B-trees and LSM-trees for a write-heavy database workload. Use a table and give a recommendation.\n\nWe need to produce answer. Probably need to be thorough. Use table. Give recommend",
+        "text_full_len": 1759,
+        "has_marker": null
+      }
+    ]
+  },
+  "long": {
+    "label": "c3_long",
+    "wall_s": 13.89,
+    "eval_agg": 125.37,
+    "sum_tps": 260.41,
+    "streams": [
+      {
+        "prompt_tokens": 11070,
+        "prompt_ms": 3530.7,
+        "prompt_tps": 3135.3,
+        "tokens": 384,
+        "pred_ms": 9188.8,
+        "tps": 41.68,
+        "draft_n": 553,
+        "draft_acc": 302,
+        "wall_s": 12.77,
+        "text_head": "Read the following technical note carefully (marker ALPHA-0-9472).\n\n[0:0] Document section 0 discusses distributed consensus, log replication, write-ahead logs, buffer pool eviction policies, NVMe que",
+        "text_full_len": 1681,
+        "has_marker": true
+      },
+      {
+        "prompt_tokens": 11070,
+        "prompt_ms": 11082.5,
+        "prompt_tps": 998.9,
+        "tokens": 384,
+        "pred_ms": 2761.4,
+        "tps": 138.7,
+        "draft_n": 567,
+        "draft_acc": 302,
+        "wall_s": 13.89,
+        "text_head": "Read the following technical note carefully (marker ALPHA-1-9472).\n\n[1:0] Document section 1 discusses distributed consensus, log replication, write-ahead logs, buffer pool eviction policies, NVMe que",
+        "text_full_len": 1672,
+        "has_marker": true
+      },
+      {
+        "prompt_tokens": 11070,
+        "prompt_ms": 7388.4,
+        "prompt_tps": 1498.3,
+        "tokens": 384,
+        "pred_ms": 4785.4,
+        "tps": 80.03,
+        "draft_n": 340,
+        "draft_acc": 334,
+        "wall_s": 12.22,
+        "text_head": "Read the following technical note carefully (marker ALPHA-2-9472).\n\n[2:0] Document section 2 discusses distributed consensus, log replication, write-ahead logs, buffer pool eviction policies, NVMe que",
+        "text_full_len": 1747,
+        "has_marker": true
+      }
+    ]
+  }
+}

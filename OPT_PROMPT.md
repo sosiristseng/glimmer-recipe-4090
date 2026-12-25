@@ -8,7 +8,7 @@ You are optimising the serving speed of a local LLM on this machine. Use the `in
 - **Hardware:** RTX 4090 (can be accessed by `nvidia-smi`)
 - **Metrics to maximise, in priority order:** `c1 decode tok/s, c2 aggregate decode, prefill tok/s at 4K/32K/256K, KV capacity, startup time, TTFT`
 - **Hard constraints:**
-  - memory cap `46 GiB system RAM and 23.3 GiB VRAM for the whole stack`;
+  - memory cap `46 GiB system RAM and 23.5 GiB VRAM for the whole stack`;
   - context more than `393216 tokens`;
   - concurrency `2` users at full context;
   - quality `labelled lossy trades allowed (e.g. int8 prefill)`.

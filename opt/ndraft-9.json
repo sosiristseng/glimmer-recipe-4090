@@ -1,0 +1,264 @@
+{
+  "n_draft": 9,
+  "max_tokens": 384,
+  "c1_tps_med": 115.92,
+  "c1_step_ms_med": 26.76,
+  "c1_mean_len_med": 3.101,
+  "c1_acc_med": 0.2315,
+  "c1_tok_all": [
+    384,
+    384,
+    384,
+    384,
+    384,
+    384
+  ],
+  "c1_tps_all": [
+    116.9,
+    124.48,
+    105.37,
+    109.89,
+    131.11,
+    114.94
+  ],
+  "c2_eval_agg_med": 186.93,
+  "c2_sum_tps_med": 198.83,
+  "c2_wall_agg_med": 178.1,
+  "c2_step_ms_med": 32.29,
+  "c2_mean_len_med": 3.181,
+  "c2_acc_med": 0.2409,
+  "c2_eval_agg_all": [
+    186.93,
+    171.13,
+    228.55
+  ],
+  "c2_sum_tps_all": [
+    198.83,
+    172.78,
+    241.27
+  ],
+  "c2_step_ms_all": [
+    31.5,
+    32.29,
+    32.85,
+    32.29,
+    33.39,
+    32.21
+  ],
+  "c1": [
+    {
+      "tokens": 384,
+      "tps": 116.9,
+      "pred_ms": 3276.2,
+      "prompt_ms": 111.5,
+      "wall_s": 3.392,
+      "draft_n": 1112,
+      "draft_acc": 259,
+      "text": "We need to write Python implementation of LRU cache with O(1) get and put, with docstrings and tests.\n\nProbably need to provide code. Likely user wants implementation. Should be thorough.\n\nWe should provide class LRUCache.\n\nUse OrderedDict or doubly linked list + hash map. Best to implement manually with doubly linked list to show O(1) and not rely on OrderedDict? Could do both? Probably implement using OrderedDict is simplest and idiomatic, but many tutorials want manual doubly linked list. Which is better?\n\nProvide implementation using doubly linked list + dict for true O(1) and educational. Or use collections.OrderedDict.\n\nProbably provide manual implementation, with docstrings, type hints, tests using unittest or pytest.\n\nNeed to consider edge cases: capacity 0? Negative? get missing returns -1 (LeetCode style) or None? Need decide. Common LRU cache spec: get returns -1 if not present. Put updates. Could also support generic.\n\nBetter to design API: __init__(capacity: int), get(key) -> int? But generic? Use typing Any.\n\nLet's design:\n\nclass LRUCache:\n    \"\"\"\n    ...\n    \"\"\"\n\nUse internal _Node class.\n\nSentinel head and tail dummy nodes.\n\nMaintain dict: key -> Node\nMaintain head = most recently used? Or tail? Let's define: head sentinel -> MRU -> ... -> LRU -> tail sentinel. Or opposite. Choose consistent.\n\nImplement _remove(node), _add_to_front(node) (MRU).\n\nget: if key not in cache: return -1. Else move to front, return value.\n\nput: if key exists, update value, move to front. Else if len == capacity, evict LRU (tail.prev), remove from dict. Then add new node to front.\n\nAlso implement __len__, __contains__, __repr__ maybe,",
+      "prompt": 0,
+      "step_ms": 26.52,
+      "mean_len": 3.108,
+      "acc": 0.2329
+    },
+    {
+      "tokens": 384,
+      "tps": 124.48,
+      "pred_ms": 3076.8,
+      "prompt_ms": 108.5,
+      "wall_s": 3.199,
+      "draft_n": 1043,
+      "draft_acc": 266,
+      "text": "We need to explain, step by step, how TCP congestion control works, including slow start and fast recovery.\n\nWe need to produce explanation. Probably user wants detailed explanation. Should be step by step. Include slow start and fast recovery. Probably also include congestion avoidance, AIMD, cwnd, ssthresh, RTT, ACKs, duplicate ACKs, triple duplicate ACK, loss detection, timeout, etc.\n\nProbably need to be pedagogical. Possibly include diagrams? Textual.\n\nShould we consider modern TCP variants? Reno, Cubic, BBR? Probably focus on classic TCP Reno / NewReno. Mention slow start, congestion avoidance, fast retransmit, fast recovery.\n\nUser: \"Explain, step by step, how TCP congestion control works, including slow start and fast recovery.\"\n\nWe should structure answer: Introduction: problem congestion collapse, goal: maximize throughput without overwhelming network, sender doesn't know bottleneck, uses feedback.\n\nCore state variables: cwnd (congestion window), ssthresh (slow start threshold), rwnd (receiver window), flight size, etc.\n\nEffective window = min(cwnd, rwnd)\n\nStep 1: Initialization.\n\nStep 2: Slow Start phase.\n\nExplain exponential growth: cwnd += 1 per ACK, doubling per RTT. Why called slow? Actually exponential but starts small. Until ssthresh or loss.\n\nStep 3: Congestion Avoidance phase: linear growth, AIMD: Additive Increase, Multiplicative Decrease. cwnd += 1/cwnd per ACK => +1 per RTT.\n\nStep 4: Loss detection: Two types: timeout vs triple duplicate ACK.\n\nTimeout: severe, cwnd = 1 MSS, ssthresh = cwnd/2 (or flight/2), re-enter slow start.\n\nTriple duplicate ACK: Fast Retransmit + Fast Recovery.\n\nExplain fast retransmit: 3 dup ACKs => retrans",
+      "prompt": 1,
+      "step_ms": 26.55,
+      "mean_len": 3.314,
+      "acc": 0.255
+    },
+    {
+      "tokens": 384,
+      "tps": 105.37,
+      "pred_ms": 3634.7,
+      "prompt_ms": 105.2,
+      "wall_s": 3.758,
+      "draft_n": 1214,
+      "draft_acc": 245,
+      "text": "We need to write a short story about 600 words about a lighthouse keeper who finds a message in a bottle.\n\nWe need to produce about 600 words. Probably aim for 550-650 words. Need to count? Probably approximate. User says about 600 words. We should aim close. Let's draft story ~600 words. Need to be careful to count roughly.\n\nWe can write story. Probably 600 words is about 4-5 paragraphs? Actually 600 words is fairly long. Let's aim for ~600.\n\nWe need to ensure quality. Lighthouse keeper, finds message in a bottle.\n\nWe should write in first person? Third person? Either.\n\nLet's draft and count words approximately.\n\nWe need to produce final answer: story.\n\nProbably we should not include word count meta? Just story. Possibly title.\n\nLet's draft story, then count words manually approximate.\n\nDraft:\n\nTitle: The Bottle from Gull Rock\n\nElias Thorne had kept the light at Gull Rock for thirty-one years...\n\nLet's write full draft, then count.\n\nI'll write draft in analysis, count words.\n\nDraft attempt:\n\n\"For thirty-one years, Elias Thorne had kept the light at Gull Rock, and in all that time the sea had given him only three things: storms, silence, and the occasional dead gull washed up on the rocks below.\n\nHe was not a man who expected miracles. He was a man who expected the lamp to be trimmed, the lens to be polished, and the logbook to be filled in neat, unhurried handwriting. The lighthouse stood on a black basalt point, a mile from the nearest village, and its only company was the wind, the gulls, and the slow turning of the great Fresnel lens above him.\n\nOn the morning of October 14th, the sea was calm in a way that felt almost suspicious. The fog had lifted by dawn",
+      "prompt": 2,
+      "step_ms": 26.95,
+      "mean_len": 2.847,
+      "acc": 0.2018
+    },
+    {
+      "tokens": 384,
+      "tps": 109.89,
+      "pred_ms": 3485.2,
+      "prompt_ms": 111.6,
+      "wall_s": 3.611,
+      "draft_n": 1169,
+      "draft_acc": 251,
+      "text": "We need to compare B-trees and LSM-trees for a write-heavy database workload. Use a table and give a recommendation.\n\nWe need to produce answer. Probably straightforward. Should use table. Give recommendation.\n\nProbably need to discuss characteristics: structure, write path, read path, compaction, etc. Write amplification, read amplification, space amplification, latency, throughput, durability, etc.\n\nUser wants compare B-trees and LSM-trees for write-heavy database workload. Use a table and give recommendation.\n\nWe should provide thorough analysis. Possibly mention examples: B-tree: PostgreSQL, MySQL InnoDB, SQLite. LSM: RocksDB, LevelDB, Cassandra, HBase, ScyllaDB, etc.\n\nWrite-heavy: LSM generally better for sustained high write throughput, sequential writes, batching, memtable. B-tree better for point reads, random reads, low read latency, predictable latency, range scans, in-place updates.\n\nNeed to discuss tradeoffs: write amplification, read amplification, space amplification, compaction stalls, GC, etc.\n\nProbably also discuss hybrid? Recommendation: For write-heavy, choose LSM-tree, unless need strong read performance, low latency p99, complex queries, secondary indexes, transactions, etc. Then B-tree.\n\nMaybe discuss workload nuances: If write-heavy but also read-heavy point lookups? LSM with Bloom filters, block cache can mitigate.\n\nIf write-heavy with many updates to same keys? LSM tombstones.\n\nIf need durability? Both WAL.\n\nShould use table. Probably markdown table.\n\nColumns: Dimension | B-tree | LSM-tree\n\nRows: Data structure, Write path, Read path, Write throughput, Write amplification, Read amplification, Space amplification, Latency predictability, Range scans, Point lookups, Update / Delete handling, Compaction / Maintenance, Memory usage, Concurrency, Best for...\n\nMake table clear.\n\n",
+      "prompt": 3,
+      "step_ms": 26.83,
+      "mean_len": 2.956,
+      "acc": 0.2147
+    },
+    {
+      "tokens": 384,
+      "tps": 131.11,
+      "pred_ms": 2921.2,
+      "prompt_ms": 110.2,
+      "wall_s": 3.051,
+      "draft_n": 985,
+      "draft_acc": 272,
+      "text": "We need to write a bash script that backs up a directory to a timestamped tar.gz and keeps only the last 7 backups.\n\nProbably user wants script. Provide script. Should be robust. Possibly ask? No, just provide.\n\nWe should provide explanation? Probably just script with usage.\n\nMake script: #!/bin/bash, set -euo pipefail\n\nVariables: SOURCE_DIR=\"${1:-...}\" BACKUP_DIR=\"${2:-...}\" RETENTION=7\n\nCheck source exists, create backup dir.\n\nTimestamp: date +%Y%m%d_%H%M%S\n\nBackup file: backup_${timestamp}.tar.gz or ${basename}_...\n\nUse tar -czf \"$BACKUP_DIR/$BACKUP_FILE\" -C \"$(dirname \"$SOURCE_DIR\")\" \"$(basename \"$SOURCE_DIR\")\"\n\nThen prune: ls -1t \"$BACKUP_DIR\"/backup_*.tar.gz | tail -n +8 | xargs -r rm -v ??? Need careful.\n\nBetter: Use find? Or array sorted.\n\nSimpler robust pruning:\n\n# Keep only last 7\nmapfile -t backups < <(ls -1t \"$BACKUP_DIR\"/*.tar.gz 2>/dev/null || true)\nif (( ${#backups[@]} > RETENTION )); then\n  printf '%s\\n' \"${backups[@]:RETENTION}\" | xargs -r rm -v\nfi\n\nBut ls -1t sorts by modification time descending.\n\nAlternatively use find -printf ... sort.\n\nShould handle spaces? Use null delimiter? Simpler assume no spaces? Better handle.\n\nUse: find \"$BACKUP_DIR\" -maxdepth 1 -type f -name '*.tar.gz' -printf '%T@ %p\\n' | sort -nr | ...\n\nBut xargs -d '\\n' ?\n\nProbably provide clean version.\n\nAlso add logging.\n\nMake script executable chmod +x backup",
+      "prompt": 4,
+      "step_ms": 26.69,
+      "mean_len": 3.509,
+      "acc": 0.2761
+    },
+    {
+      "tokens": 384,
+      "tps": 114.94,
+      "pred_ms": 3332.3,
+      "prompt_ms": 104.5,
+      "wall_s": 3.451,
+      "draft_n": 1117,
+      "draft_acc": 257,
+      "text": "We need to respond to user request: Summarise the causes and consequences of the 1929 stock market crash in five paragraphs.\n\nWe need to produce exactly five paragraphs? Likely five paragraphs. Need to be careful: Paragraph separation by blank line. Must be exactly five paragraphs. Probably no title? Title might count as paragraph? Safer to just have five paragraphs of text, no heading, no bullet list. No extra intro like \"Here is...\" That would be extra paragraph. So output should be exactly five paragraphs.\n\nWe need to summarize causes and consequences of 1929 stock market crash.\n\nWe need to think about content: Causes: speculation, margin buying, easy credit, Federal Reserve low interest rates, overvaluation, buyouts, etc. Irrational exuberance, stock prices rising faster than earnings, public buying on margin 10% down, brokers loans, investment trusts, etc. Also underlying economic weaknesses: uneven wealth distribution, falling farm incomes, overproduction, corporate debt, etc. Trigger: Black Thursday Oct 24 1929, Black Tuesday Oct 29.\n\nConsequences: Immediate panic, loss of wealth, bank failures, credit contraction, deflation, Great Depression, unemployment, Hoover policies, Smoot-Hawley tariff, etc. Long-term: New Deal, FDIC, SEC, Glass-Steagall, Keynesian economics, etc.\n\nNeed five paragraphs. Structure:\n\nParagraph 1: Background / boom and causes part 1: speculation, margin.\nParagraph 2: Underlying economic vulnerabilities and trigger.\nParagraph 3: Immediate consequences: market collapse, wealth destruction, bank failures.\nParagraph 4: Wider economic consequences: Great Depression, unemployment, deflation, global.\nParagraph 5: Long-term political / institutional consequences: New Deal, reforms, lessons.\n\nMake sure exactly five paragraphs. Each paragraph should be multiple sentences. Probably 4",
+      "prompt": 5,
+      "step_ms": 26.85,
+      "mean_len": 3.094,
+      "acc": 0.2301
+    }
+  ],
+  "c2_pairs": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "tokens": [
+        384,
+        384
+      ],
+      "eval_agg": 186.93,
+      "sum_tps": 198.83,
+      "wall_agg": 178.1,
+      "wall_s": 4.312
+    },
+    {
+      "pair": [
+        2,
+        3
+      ],
+      "tokens": [
+        384,
+        384
+      ],
+      "eval_agg": 171.13,
+      "sum_tps": 172.78,
+      "wall_agg": 163.71,
+      "wall_s": 4.691
+    },
+    {
+      "pair": [
+        4,
+        5
+      ],
+      "tokens": [
+        384,
+        384
+      ],
+      "eval_agg": 228.55,
+      "sum_tps": 241.27,
+      "wall_agg": 215.13,
+      "wall_s": 3.57
+    }
+  ],
+  "c2_streams": [
+    {
+      "tokens": 384,
+      "tps": 93.22,
+      "pred_ms": 4108.4,
+      "prompt_ms": 180.9,
+      "wall_s": 4.312,
+      "draft_n": 1174,
+      "draft_acc": 252,
+      "text": "We need to write Python implementation of LRU cache with O(1) get and put, with docstrings and tests.\n\nProbably need to provide code. Likely user wants implementation. Should be thorough.\n\nWe should provide class LRUCache.\n\nUse OrderedDict or doubly linked list + hash map. Best to implement manually with doubly linked list to show O(1) and not rely on OrderedDict? Could do both? Probably implement using dict + doubly linked list nodes for educational.\n\nProvide docstrings, type hints.\n\nProvide tests using unittest or pytest.\n\nProbably provide complete file.\n\nShould consider edge cases: capacity 0, negative? get missing returns -1 (LeetCode style) or None? Need decide. Common LRU cache spec: get returns -1 if not present. Or maybe raise KeyError? Let's think.\n\nBetter to design API: get(key) -> value or -1 if not found? Or maybe return None? Many implementations use -1. But more Pythonic to raise KeyError or return None sentinel. Could document.\n\nWe could support both? Let's choose -1 to match LeetCode 146, but also mention? Alternatively, use generic: get returns value or None if missing? Hmm.\n\nBetter to make get return -1? Let's search mental: typical interview expects -1. But Pythonic cache might return None.\n\nWe could implement get returning -1, and also __contains__, __len__, etc.\n\nAlternatively implement get with default parameter? Like get(key, default=-1). That is flexible.\n\nAlso put(key, value): updates, evicts LRU if over capacity.\n\nAlso maybe delete, clear, peek? Keep simple but robust.\n\nProvide O(1) proof via hash map + doubly linked list.\n\nImplement Node class internal.\n\nSentinel head and tail dummy nodes.\n\nMethods: _remove(node), _add_to_front(node), _move_to",
+      "prompt": 0,
+      "step_ms": 31.5,
+      "mean_len": 2.944,
+      "acc": 0.2147
+    },
+    {
+      "tokens": 384,
+      "tps": 105.61,
+      "pred_ms": 3626.7,
+      "prompt_ms": 180.8,
+      "wall_s": 3.829,
+      "draft_n": 1011,
+      "draft_acc": 270,
+      "text": "We need to explain, step by step, how TCP congestion control works, including slow start and fast recovery.\n\nWe need to produce explanation. Probably user wants detailed explanation. Should be step by step. Include slow start and fast recovery. Probably also include congestion avoidance, AIMD, cwnd, ssthresh, RTT, ACK, loss detection, triple duplicate ACK, timeout, etc.\n\nProbably need to be pedagogical. Possibly include diagrams? Textual.\n\nShould we consider modern TCP variants? Reno, Cubic, BBR? Probably focus on classic TCP Reno / NewReno. Mention slow start, congestion avoidance, fast retransmit, fast recovery.\n\nUser prompt: \"Explain, step by step, how TCP congestion control works, including slow start and fast recovery.\"\n\nWe should answer in clear structured manner.\n\nProbably start with problem: why congestion control needed vs flow control. Flow control protects receiver, congestion control protects network.\n\nKey variables: cwnd (congestion window), ssthresh (slow start threshold), rwnd (receiver window), effective window = min(cwnd, rwnd).\n\nSender can send up to cwnd bytes unacknowledged.\n\nStep by step lifecycle:\n\n1. Connection establishment, initial state.\n2. Slow Start phase.\n3. Congestion Avoidance phase.\n4. Loss detection.\n5. Fast Retransmit and Fast Recovery.\n6. Timeout case.\n\nExplain exponential growth in slow start: cwnd += MSS per ACK, doubling per RTT. Until ssthresh.\n\nExplain linear growth in congestion avoidance: cwnd += MSS * MSS / cwnd per ACK, i.e., +1 MSS per RTT. AIMD: Additive Increase, Multiplicative Decrease.\n\nExplain loss signals: duplicate ACKs (3 dup ACKs) vs timeout.\n\nFast retransmit: retransmit lost segment immediately without waiting timeout.\n\nFast recovery: instead of dropping cwnd to 1,",
+      "prompt": 1,
+      "step_ms": 32.29,
+      "mean_len": 3.418,
+      "acc": 0.2671
+    },
+    {
+      "tokens": 384,
+      "tps": 87.44,
+      "pred_ms": 4380.0,
+      "prompt_ms": 176.3,
+      "wall_s": 4.583,
+      "draft_n": 1200,
+      "draft_acc": 247,
+      "text": "We need to write a short story about 600 words about a lighthouse keeper who finds a message in a bottle.\n\nWe need to produce about 600 words. Probably aim for 550-650 words. Need to count? Probably approximate. The user wants about 600 words. We should aim close. Let's draft story ~600 words. Need to be careful to count roughly.\n\nWe can write story. Probably 600 words is about 4-5 paragraphs? Actually 600 words is fairly long. Let's draft ~600.\n\nWe need to ensure quality. Lighthouse keeper, finds message in a bottle.\n\nWe should probably not include word count meta? Just story. Possibly title.\n\nWe need to ensure length about 600. Let's draft and count manually approximate.\n\nLet's write draft:\n\nTitle: The Bottle from Gull Rock\n\nElias Thorne had kept the light at Gull Rock for thirty-one years... etc.\n\nWe need to count words. Let's attempt to write ~600 words and then count roughly using mental? We can attempt to write and then estimate paragraphs: Each paragraph ~100 words, 6 paragraphs = 600.\n\nLet's draft carefully, then count words segment by segment.\n\nI'll write draft in analysis then count.\n\nDraft attempt:\n\n\"For thirty-one years, Elias Thorne had kept the light at Gull Rock, and in all that time the sea had given him only wreckage, driftwood, and once, a very dead seagull. So when he found the bottle on the morning of the spring equinox, he assumed it was another piece of flotsam to be logged and thrown back.\n\nIt was not flotsam. It was green glass, thick and old, sealed with black wax, and inside it a roll of paper had turned the color of weak tea. He carried it up the ninety-seven steps to the lamp room, where the wind rattled the panes and",
+      "prompt": 2,
+      "step_ms": 32.85,
+      "mean_len": 2.88,
+      "acc": 0.2058
+    },
+    {
+      "tokens": 384,
+      "tps": 85.34,
+      "pred_ms": 4487.8,
+      "prompt_ms": 176.2,
+      "wall_s": 4.691,
+      "draft_n": 1251,
+      "draft_acc": 243,
+      "text": "We need to compare B-trees and LSM-trees for a write-heavy database workload. Use a table and give a recommendation.\n\nWe need to produce answer. Probably need to be thorough. Use table. Give recommendation.\n\nProbably user expects simple answer. But we can provide detailed comparison.\n\nWe should consider dimensions: Write amplification, Read amplification, Space amplification, Write throughput, Read throughput, Latency, Concurrency, Compaction, Durability, Complexity, Use cases, etc.\n\nB-trees: In-place updates, random I/O, page splits, B+ tree typical. LSM-trees: Log-structured, write to memtable + WAL, flush to SSTables, compaction merges.\n\nWrite-heavy workload: LSM-trees generally better.\n\nNeed to discuss tradeoffs: LSM better write throughput, sequential writes, but read amplification due to multiple levels, need bloom filters, caching. Space amplification due to obsolete versions. Compaction CPU/IO background.\n\nB-trees: Better point reads, predictable latency, lower read amplification, in-place, but write amplification due to random writes, page splits, need buffer pool.\n\nRecommendation: For write-heavy, choose LSM-tree (e.g., RocksDB, LevelDB, Cassandra, ScyllaDB, HBase). If need strong read consistency, low latency point reads, range scans, maybe hybrid? But generally LSM.\n\nPossibly mention write-heavy types: ingestion, append-heavy, key-value, time-series.\n\nAlso mention tuning: memtable size, compaction strategy (Leveled vs Tiered / Size-tiered), bloom filters, block cache.\n\nAlso mention B-tree still good if workload mixed, need secondary indexes, transactions, ACID, SQL.\n\nProbably provide table with rows: Aspect, B-tree, LSM-tree.\n\nAspects: Data structure, Write path, Read path, Write amplification, Read amplification, Space amplification, Write throughput",
+      "prompt": 3,
+      "step_ms": 32.29,
+      "mean_len": 2.763,
+      "acc": 0.1942
+    },
+    {
+      "tokens": 384,
+      "tps": 127.29,
+      "pred_ms": 3008.8,
+      "prompt_ms": 180.7,
+      "wall_s": 3.218,
+      "draft_n": 811,
+      "draft_acc": 290,
+      "text": "We need to write a bash script that backs up a directory to a timestamped tar.gz and keeps only the last 7 backups.\n\nProbably user wants script. Provide script. Should be robust. Possibly ask? Probably just provide script.\n\nWe should consider best practices: set -euo pipefail, variables SOURCE_DIR, BACKUP_DIR, RETENTION=7, timestamp format YYYY-MM-DD_HHMMSS, tar -czf, cleanup old backups using ls -t or find sort.\n\nNeed to handle arguments? Possibly allow $1 source, $2 destination. Default values.\n\nMake script executable instructions.\n\nProbably provide explanation.\n\nUser prompt simple. Provide script.\n\nShould we make it generic? Probably:\n\n#!/bin/bash\nset -euo pipefail\n\nSOURCE_DIR=\"${1:-/path/to/source}\"\nBACKUP_DIR=\"${2:-/path/to/backups}\"\nRETENTION=7\n\nmkdir -p \"$BACKUP_DIR\"\n\nTIMESTAMP=$(date +\"%Y%m%d_%H%M%S\")\nBACKUP_FILE=\"$BACKUP_DIR/backup_${TIMESTAMP}.tar.gz\"\n\ntar -czf \"$BACKUP_FILE\" -C \"$(dirname \"$SOURCE_DIR\")\" \"$(basename \"$SOURCE_DIR\")\"\n\n# Keep only last 7\nls -t \"$BACKUP_DIR\"/backup_*.tar.gz 2>/dev/null | tail -n +$((RETENTION+1)) | xargs -r rm -f\n\necho \"Backup created: $BACKUP_FILE\"\n\nBut need careful: ls -t sorting. Better use find + sort.\n\nAlternative robust cleanup:\n\n# Delete old backups, keep newest 7\ncd \"$BACKUP_DIR\" ???\n\nUse:\n\nfind \"$BACKUP_DIR\" -maxdepth 1 -type f -name 'backup_*.tar.gz' -printf '%T@ %p\\n' | sort -nr | awk -v keep=\"$",
+      "prompt": 4,
+      "step_ms": 33.39,
+      "mean_len": 4.261,
+      "acc": 0.3576
+    },
+    {
+      "tokens": 384,
+      "tps": 113.98,
+      "pred_ms": 3360.3,
+      "prompt_ms": 180.6,
+      "wall_s": 3.57,
+      "draft_n": 939,
+      "draft_acc": 277,
+      "text": "We need to respond to user request: Summarise the causes and consequences of the 1929 stock market crash in five paragraphs.\n\nWe need to produce five paragraphs. Likely exactly five paragraphs. Need to be careful: Paragraph separation by blank line. Must ensure exactly five paragraphs. Not more, not less. Probably avoid introductory paragraph? The whole answer should be five paragraphs. So we need to craft five paragraphs summarizing causes and consequences.\n\nWe need to think about content: Causes: speculation, margin buying, easy credit, overvaluation, buyouts, etc. Consequences: Great Depression, bank failures, unemployment, deflation, etc.\n\nWe need to ensure five paragraphs. Probably paragraph 1: background / boom. Paragraph 2: causes - speculation, margin. Paragraph 3: crash itself Oct 1929. Paragraph 4: immediate consequences - bank failures, etc. Paragraph 5: long-term consequences - Great Depression, policy changes.\n\nMake sure not to accidentally add extra paragraph via line breaks? Use double newline between paragraphs. Avoid bullet points? Bullet points might count as paragraphs? Safer to use prose paragraphs only.\n\nAlso avoid title? Title would be extra paragraph. So just start directly.\n\nNeed to ensure exactly five paragraphs. Let's draft.\n\nParagraph 1: In the 1920s... US economy booming... stock market...\n\nParagraph 2: Causes: margin buying, speculation, credit expansion, Federal Reserve low interest rates, overconfidence, uneven wealth distribution, corporate earnings not keeping up...\n\nParagraph 3: Crash: Oct 24 Black Thursday, Oct 28 Black Tuesday, panic selling, brokers loans...\n\nParagraph 4: Immediate consequences: stock values plummeted, investors wiped out, banks holding margin loans failed, credit contraction, businesses cut...\n\nParagraph 5: Long-term: Great Depression, unemployment 25%, deflation, Hoover, New Deal,",
+      "prompt": 5,
+      "step_ms": 32.21,
+      "mean_len": 3.681,
+      "acc": 0.295
+    }
+  ]
+}

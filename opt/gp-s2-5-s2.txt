@@ -1,0 +1,1 @@
+ND= 5 | c1=123.82 tok/s (step=24.14ms len=3.007 acc=0.3979) | c2_eval=193.68 c2_sum=194.41 c2_wall=183.83 (step=30.51ms len=2.968 acc=0.3911)

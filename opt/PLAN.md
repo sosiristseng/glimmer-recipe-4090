@@ -33,4 +33,41 @@
 ### Full-Context Soak (`iq4xs-nouni-576k-b512-ub512`, `soak-576k.log`)
 - **Test:** `2 × ~589.5K` concurrent needle retrieval (`589,526 + 589,510 = 1,179,036` live tokens = **99.95% of `2 × 589,824`**), `max_tokens=1024`, `reasoning_effort=low`, `temp=0.0`.
 - **Result:** **6/6 exact** (`3/3` + `3/3`), `wall_s = 996.85 s`, `peak_vram_used = 23,458 MiB`, **`min_vram_free = 675 MiB`**, `peak_anon = 9.98 GiB`, **PASS** (an external 329K LAN request also completed on slot 0 between the two soak streams with zero VRAM creep or preemption).
-- **Active live config (`docker-compose.yml`, `.env.example`, `.env`, `README.md`, `best-config.json`, live on `:8080`):** `iq4xs-nouni-512k-b1024-ub1024` (`CONTEXT_LENGTH=1048576`, `SLOTS=2`, `524,288`/slot, `--no-kv-unified`, `-b 1024 -ub 1024`).
+- **Active live config (`docker-compose.yml`, `.env.example`, `.env`, `README.md`, `best-config.json`, live on `:8080`):** `iq4xs-nouni-512k-b1024-ub1024` (`CONTEXT_LENGTH=1048576`, `SLOTS=2`, `524,288`/slot, `--no-kv-unified`, `-b 1024 -ub 1024`, `N_DRAFT=7`).
+
+## `N_DRAFT` (`--spec-draft-n-max`) Sweep on `512K/slot` `--no-kv-unified` (2026-12-25)
+- **Setup:** `iq4xs-nouni-512k-b1024-ub1024` (`dflash` `block_size=16`, valid `N_DRAFT` up to 15).
+- **Stage 1 (`ndraft-stage1.log`, `probe_ndraft.py` deterministic `temp=0.0`, 6×`c1` + 3 pairs×`c2`, 384 tok)** — control noise **0.3%** on `c1` / **0.9%** on `c2_eval`.
+- **Stage 2 (`ndraft-stage2.log`, `bench.py` `temp=0.6` + `probe_ndraft.py` `temp=0.0`, bracketed `7 → 5 → 6 → 4 → 7`, `LOG total=20` clean on all 5 runs).**
+
+| `N_DRAFT` | Src | `c1` (t=0) | `c1` `step` | `c1` `len` | `c2_eval` (t=0) | `c2` `step` | `c2` `len` | `bench c1` (t=0.6) | `bench c2` (t=0.6) | `pp4k`/`pp32k` | Peak VRAM / Min Free | Greedy vs 7 | Notes |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 3 | S1 | 112.37 | 23.54 ms | 2.649 | 182.99 | 28.13 ms | 2.648 | — | — | — | 23,508 / 625 MiB | 0/6 | too short (`c2` batch=8) |
+| 4 | S2 | 118.94 | 23.98 ms | 2.863 | 190.91 | 30.20 ms | 2.920 | 110.77 | 160.18 | 3,372 / 3,452 | 23,580 / 553 MiB | 6/6 | `c2` jumps +2.1 ms from batch 8→10 |
+| 5 | S2 | 123.82 | 24.14 ms | 3.007 | 193.68 | 30.51 ms | 2.968 | 118.19 | **180.64** | 3,374 / 3,451 | 23,564 / 569 MiB | 6/6 | solid #3 |
+| 6 | S2 | 127.22 | 24.23 ms | 3.089 | 198.12 | 30.59 ms | 3.056 | 116.39 | 166.55 | 3,374 / 3,457 | 23,568 / 565 MiB | 6/6 | S1 run tainted by LAN; S2 clean close #2 |
+| **7 (ctl1)** | S2 | **127.65** | **24.41 ms** | **3.120** | **198.98** | **31.76 ms** | **3.234** | **120.94** | 173.04 | 3,367 / 3,459 | 23,590 / 543 MiB | **6/6** | **WINNER (kept)** — last before `n_verify=9` cliff |
+| **7 (ctl2)** | S2 | **127.79** | **24.43 ms** | **3.120** | **195.36** | **31.55 ms** | **3.064** | 116.55 | 171.22 | 3,362 / 3,453 | 23,590 / 543 MiB | **6/6** | control #2 |
+| 8 | S1 | 115.84 | **26.66 ms** | 3.085 | 184.78 | 31.68 ms | 3.033 | — | — | — | 23,546 / 587 MiB | 0/6 | **+2.25 ms `c1` kernel cliff** (`n_verify=8→9`) |
+| 9 | S1 | 115.92 | 26.76 ms | 3.101 | 186.93 | 32.29 ms | 3.181 | — | — | — | 23,548 / 585 MiB | 0/6 | strictly slower |
+| 10 | S1 | 114.34 | 27.02 ms | 3.080 | 180.54 | 32.67 ms | 3.153 | — | — | — | 23,550 / 583 MiB | 0/6 | strictly slower |
+| 12 | S1 | 115.42 | 27.24 ms | 3.151 | 171.92 | **38.32 ms** | 3.304 | — | — | — | 23,542 / 591 MiB | 0/6 | **+5.65 ms `c2` cliff** (batch 22→26) |
+| 15 | S1 | 114.89 | 27.80 ms | 3.188 | 172.74 | **39.20 ms** | 3.622 | — | — | — | 23,516 / 617 MiB | 0/6 | max `block_size-1`, slowest on `c2` |
+
+- **Verdict:** **Keep `N_DRAFT=7`** (no config change). `N_DRAFT=7` (`n_verify=8`, `c2 batch=16`) sits right below `llama.cpp`'s CUDA kernel/tile switch cliff at `n_verify=9` (`N_DRAFT=8`: `+2.25 ms` on `c1`, `0/6` exact greedy match confirming kernel change) and wins both `c1` and `c2` deterministically across every concurrent pair (`(0,1)` and `(2,3)` strictly `7 > 6 > 5 > 4`; `(4,5)` `7-ctl1 > 6 > 5 > 4`). `N_DRAFT=6` is a close #2 (−0.4% `c1`, −0.4% to +1.4% `c2_eval`, ~22 MiB lower VRAM peak under load).
+- **Note on VRAM under `bench.py` + `probe_ndraft.py`:** After the 21.5K prefill + concurrent decode, `nvidia-smi` peaked at `23,564–23,590 MiB` (`543–569 MiB` free) across `ND=4..7` due to cached workspace memory (clean `docker compose up -d` idle sits at `23,248 MiB used / 885 MiB free`).
+- **Caveat:** `bench.py`'s single `c2` pair (`temp=0.6`) has higher sampling variance (`ND=5` spiked to `180.64` on 1 pair with `acc=0.4090`, vs `ND=7`'s `171.22–173.04` on `acc=0.3007`); the 3-pair deterministic `temp=0.0` probe is much lower noise. `N_DRAFT` at `temp=1.0` (server default) was not directly swept.
+
+## 3-Slot Configuration (`SLOTS=3`, `--no-kv-unified`, `N_DRAFT=7`, 2026-12-25)
+- **Why divisible by 3:** With `--no-kv-unified`, `llama.cpp` splits `-c` (`CONTEXT_LENGTH`) evenly across `SLOTS` (`n_ctx_slot = CONTEXT_LENGTH / SLOTS`). Setting `CONTEXT_LENGTH = 3 × 393,216 = 1,179,648` keeps every slot at a clean aligned `393,216` (`384K`) context.
+- **VRAM probe (`vram_probe.py --lv4`, idle):**
+  - `3 × 327,680` (`983,040`, `-b 1024 -ub 1024`): `22,690 MiB` used / `1,443 MiB` free (`CUDA0 cb = 1,709.50 MiB`)
+  - `3 × 344,064` (`1,032,192`, `-b 1024 -ub 1024`): `22,964 MiB` used / `1,169 MiB` free (`CUDA0 cb = 1,789.56 MiB`)
+  - `3 × 360,448` (`1,081,344`, `-b 1024 -ub 1024`): `23,240 MiB` used / `893 MiB` free (`CUDA0 cb = 1,869.62 MiB`)
+  - `3 × 376,832` (`1,130,496`, `-b 1024 -ub 1024`): `23,514 MiB` used / `619 MiB` free (`CUDA0 cb = 1,949.69 MiB`)
+  - **`3 × 393,216` (`1,179,648`, `-b 512 -ub 512`):** `23,212 MiB` used / **`921 MiB` free** (`CUDA0 cb = 1,590.38 MiB`, target KV `4,680.01 + 292.50 MiB`, draft KV `79.69 MiB`)
+- **3-concurrent task verification (`probe_c3.py`, 0.5 s `nvidia-smi` poll):**
+  - `s3-352k-b1024` (`3 × 360,448`): `c3_short` `eval_agg=219.60`, `sum_tps=266.17`, `step=36.72 ms`; `c3_long` (`3 × 11,070` tok) `markers=[True, True, True]`; `peak=23,548 MiB`, `after=23,570 MiB`, `min_free=585 MiB` (after `563 MiB` free).
+  - **`s3-384k-b512` (live compose, `c3-live-s3-384k-b512.json`):** `c3_short` `eval_agg=218.97` (`255.34` on probe run), `sum_tps=265.40`, `step=36.83 ms`, `len=3.215`; `c3_long` (`3 × 11,070` tok) `wall=13.90 s`, `markers=[True, True, True]`; `before=23,312 MiB / 821 MiB free`, **`peak=23,414 MiB / min_free=719 MiB`**, `after=23,414 MiB / 719 MiB free` — **PASS (`>500 MiB`, +219 MiB margin)**.
+- **Active live config (`docker-compose.yml`, `.env.example`, `.env`, `README.md`, `best-config.json`):** `iq4xs-nouni-s3-384k-b512` (`SLOTS=3`, `CONTEXT_LENGTH=1179648`, `393,216`/slot, `--no-kv-unified`, `-b 512 -ub 512`, `N_DRAFT=7`).
+- **Not verified:** Full `3 × 393K` simultaneous needle soak was not run (tested up to `3 × 11K` concurrent prefill + decode). Note also `c3` with `N_DRAFT=7` has verify batch `3 × 8 = 24` (`step ≈ 35.8–36.8 ms`); `N_DRAFT=6` (`3 × 7 = 21`) may be faster at `c3` if re-swept later.

@@ -1,0 +1,76 @@
+=== START iq4xs-nouni-512k-b1024-ub1024-nd7-s2-ctl1 (N_DRAFT=7) 23:10:23 ===
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd7-s2-ctl1 23:11:40 ===
+ "startup_s": 4.4,
+ "ttft_short_ms": 109.5,
+ "c1_decode": 120.94,
+ "c2_aggregate": 173.04,
+ "c2_per_stream": [
+ "prefill_4096": 3367.1,
+ "prefill_32768": 3458.7,
+ "ok": true,
+ "mem_peak_gib": 26.3,
+ "flags": []
+ND= 7 | c1=127.65 tok/s (step=24.41ms len=3.120 acc=0.3012) | c2_eval=198.98 c2_sum=203.26 c2_wall=188.79 (step=31.76ms len=3.234 acc=0.3160)
+  gpu_used_peak_mib=23590 gpu_free_min_mib=543
+  LOG total=20 | bench_c1(6): tg=120.17 step=24.35ms len=2.925 acc=0.2763 | bench_c2(2): tg=94.56 step=31.19ms len=2.955 acc=0.2801 | gp_c1(6): tg=127.65 step=24.22ms len=3.100 acc=0.3012 | gp_c2(6): tg=101.63 step=31.32ms len=3.190 acc=0.3159
+=== START iq4xs-nouni-512k-b1024-ub1024-nd5-s2 (N_DRAFT=5) 23:11:40 ===
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd5-s2 23:12:59 ===
+ "startup_s": 4.4,
+ "ttft_short_ms": 107.9,
+ "c1_decode": 118.19,
+ "c2_aggregate": 180.64,
+ "c2_per_stream": [
+ "prefill_4096": 3374.1,
+ "prefill_32768": 3451.4,
+ "ok": true,
+ "mem_peak_gib": 26.33,
+ "flags": []
+ND= 5 | c1=123.82 tok/s (step=24.14ms len=3.007 acc=0.3979) | c2_eval=193.68 c2_sum=194.41 c2_wall=183.83 (step=30.51ms len=2.968 acc=0.3911)
+  gpu_used_peak_mib=23564 gpu_free_min_mib=569
+  LOG total=20 | bench_c1(6): tg=117.47 step=24.01ms len=2.815 acc=0.3638 | bench_c2(2): tg=99.31 step=30.55ms len=3.040 acc=0.4090 | gp_c1(6): tg=123.82 step=24.00ms len=2.985 acc=0.3979 | gp_c2(6): tg=97.20 step=30.29ms len=2.955 acc=0.3911
+=== START iq4xs-nouni-512k-b1024-ub1024-nd6-s2 (N_DRAFT=6) 23:12:59 ===
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd6-s2 23:14:19 ===
+ "startup_s": 4.2,
+ "ttft_short_ms": 107.3,
+ "c1_decode": 116.39,
+ "c2_aggregate": 166.55,
+ "c2_per_stream": [
+ "prefill_4096": 3373.8,
+ "prefill_32768": 3456.5,
+ "ok": true,
+ "mem_peak_gib": 26.33,
+ "flags": []
+ND= 6 | c1=127.22 tok/s (step=24.23ms len=3.089 acc=0.3466) | c2_eval=198.12 c2_sum=200.40 c2_wall=188.21 (step=30.59ms len=3.056 acc=0.3409)
+  gpu_used_peak_mib=23568 gpu_free_min_mib=565
+  LOG total=20 | bench_c1(6): tg=115.68 step=24.11ms len=2.800 acc=0.2999 | bench_c2(2): tg=93.09 step=30.65ms len=2.860 acc=0.3100 | gp_c1(6): tg=127.22 step=24.07ms len=3.075 acc=0.3466 | gp_c2(6): tg=100.20 step=30.33ms len=3.040 acc=0.3410
+=== START iq4xs-nouni-512k-b1024-ub1024-nd4-s2 (N_DRAFT=4) 23:14:19 ===
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd4-s2 23:15:41 ===
+ "startup_s": 4.4,
+ "ttft_short_ms": 108.5,
+ "c1_decode": 110.77,
+ "c2_aggregate": 160.18,
+ "c2_per_stream": [
+ "prefill_4096": 3372.0,
+ "prefill_32768": 3452.0,
+ "ok": true,
+ "mem_peak_gib": 26.32,
+ "flags": []
+ND= 4 | c1=118.94 tok/s (step=23.98ms len=2.863 acc=0.4622) | c2_eval=190.91 c2_sum=192.94 c2_wall=181.51 (step=30.20ms len=2.920 acc=0.4773)
+  gpu_used_peak_mib=23580 gpu_free_min_mib=553
+  LOG total=20 | bench_c1(6): tg=110.13 step=23.87ms len=2.635 acc=0.4098 | bench_c2(2): tg=91.30 step=29.93ms len=2.740 acc=0.4359 | gp_c1(6): tg=118.94 step=23.83ms len=2.845 acc=0.4623 | gp_c2(6): tg=96.47 step=30.02ms len=2.905 acc=0.4774
+=== START iq4xs-nouni-512k-b1024-ub1024-nd7-s2-ctl2 (N_DRAFT=7) 23:15:42 ===
+=== DONE iq4xs-nouni-512k-b1024-ub1024-nd7-s2-ctl2 23:17:01 ===
+ "startup_s": 4.4,
+ "ttft_short_ms": 108.6,
+ "c1_decode": 116.55,
+ "c2_aggregate": 171.22,
+ "c2_per_stream": [
+ "prefill_4096": 3362.2,
+ "prefill_32768": 3453.0,
+ "ok": true,
+ "mem_peak_gib": 26.33,
+ "flags": []
+ND= 7 | c1=127.79 tok/s (step=24.43ms len=3.120 acc=0.3012) | c2_eval=195.36 c2_sum=201.52 c2_wall=185.61 (step=31.55ms len=3.064 acc=0.2930)
+  gpu_used_peak_mib=23590 gpu_free_min_mib=543
+  LOG total=20 | bench_c1(6): tg=115.83 step=24.26ms len=2.815 acc=0.2600 | bench_c2(2): tg=99.96 step=30.77ms len=3.085 acc=0.3007 | gp_c1(6): tg=127.79 step=24.22ms len=3.100 acc=0.3012 | gp_c2(6): tg=98.28 step=31.18ms len=3.040 acc=0.2930
+NDRAFT_STAGE2_COMPLETE
