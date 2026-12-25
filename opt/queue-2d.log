@@ -91,74 +91,6 @@
   graphs reused max=1221, reallocs last=(0, 0)
   nvidia-smi used/free: 23624 MiB, 509 MiB
   vram_peak_mib=23612 (23.06 GiB)
-=== START f8-iq4xs 14:55:05 ===
-=== DONE f8-iq4xs 14:55:52 ===
- "startup_s": 7.2,
- "ttft_short_ms": 104.5,
- "c1_decode": 123.9,
- "c2_aggregate": 204.08,
- "prefill_4096": 3467.2,
- "prefill_32768": 3494.8,
- "ok": true,
- "mem_peak_gib": 26.26,
- "flags": []
-  c1 (6): tg_med=123.09, step_ms_med=24.32 [24.31, 24.34, 24.23, 24.33, 24.38, 24.28], mean_len_med=3.00 [3.25, 2.75, 3.25, 2.36, 3.27, 2.69], acc_med=0.3348
-  c2 (2): tg_med=113.12, step_ms_med=27.43 [27.35, 27.52], mean_len_med=3.11 [2.97, 3.25], acc_med=0.3538
-  prompts (>=1K): [(2777, 815.4, 3405.5), (21658, 6154.2, 3519.2)]
-  graphs reused max=1198, reallocs last=(0, 0)
-  nvidia-smi used/free: 23658 MiB, 475 MiB
-  vram_peak_mib=23646 (23.09 GiB)
-=== START f8-iq3s 14:55:52 ===
-=== DONE f8-iq3s 14:56:33 ===
- "startup_s": 3.2,
- "ttft_short_ms": 93.1,
- "c1_decode": 127.13,
- "c2_aggregate": 193.11,
- "prefill_4096": 3483.5,
- "prefill_32768": 3527.1,
- "ok": true,
- "mem_peak_gib": 22.69,
- "flags": []
-  c1 (6): tg_med=126.35, step_ms_med=22.43 [22.43, 22.42, 22.43, 22.28, 22.42, 22.45], mean_len_med=2.84 [3.05, 2.69, 2.55, 2.42, 3.73, 2.99], acc_med=0.3075
-  c2 (2): tg_med=106.93, step_ms_med=27.85 [27.55, 28.14], mean_len_med=2.98 [2.8, 3.17], acc_med=0.3344
-  prompts (>=1K): [(2777, 807.3, 3440.0), (21658, 6090.4, 3556.1)]
-  graphs reused max=1222, reallocs last=(0, 0)
-  nvidia-smi used/free: 19920 MiB, 4213 MiB
-  vram_peak_mib=23646 (23.09 GiB)
-=== START f8-iq3s-ub1024 14:56:33 ===
-=== DONE f8-iq3s-ub1024 14:57:18 ===
- "startup_s": 4.2,
- "ttft_short_ms": 96.4,
- "c1_decode": 122.42,
- "c2_aggregate": 180.46,
- "prefill_4096": 3487.3,
- "prefill_32768": 3508.8,
- "ok": true,
- "mem_peak_gib": 23.6,
- "flags": []
-  c1 (6): tg_med=121.70, step_ms_med=22.33 [22.41, 22.37, 22.28, 22.2, 22.34, 22.32], mean_len_med=2.72 [3.0, 2.76, 2.31, 2.43, 3.25, 2.69], acc_med=0.2899
-  c2 (2): tg_med=100.89, step_ms_med=28.29 [28.43, 28.14], mean_len_med=2.86 [2.94, 2.78], acc_med=0.3113
-  prompts (>=1K): [(2777, 807.4, 3439.6), (21658, 6122.6, 3537.4)]
-  graphs reused max=1276, reallocs last=(0, 0)
-  nvidia-smi used/free: 20860 MiB, 3273 MiB
-  vram_peak_mib=20848 (20.36 GiB)
-=== START q8-iq3s 14:57:18 ===
-=== DONE q8-iq3s 14:58:02 ===
- "startup_s": 3.2,
- "ttft_short_ms": 99.4,
- "c1_decode": 115.53,
- "c2_aggregate": 183.92,
- "prefill_4096": 3389.7,
- "prefill_32768": 3474.6,
- "ok": true,
- "mem_peak_gib": 23.01,
- "flags": []
-  c1 (6): tg_med=114.88, step_ms_med=22.75 [22.7, 22.73, 22.82, 22.71, 22.77, 22.83], mean_len_med=2.62 [2.6, 2.92, 2.29, 2.44, 2.95, 2.64], acc_med=0.2718
-  c2 (2): tg_med=96.98, step_ms_med=28.87 [28.83, 28.9], mean_len_med=2.80 [2.79, 2.82], acc_med=0.3015
-  prompts (>=1K): [(2777, 833.0, 3333.7), (21658, 6183.6, 3502.5)]
-  graphs reused max=1314, reallocs last=(0, 0)
-  nvidia-smi used/free: 20232 MiB, 3901 MiB
-  vram_peak_mib=20848 (20.36 GiB)
 === START f8-ctl-2 14:58:02 ===
 === DONE f8-ctl-2 14:58:46 ===
  "startup_s": 4.2,
@@ -176,4 +108,4 @@
   graphs reused max=1216, reallocs last=(0, 0)
   nvidia-smi used/free: 23622 MiB, 511 MiB
   vram_peak_mib=23610 (23.06 GiB)
-QUEUE_COMPLETE f8-ctl-1 f8-gopt f8-dkvf8 f8-dq4k f8-nmax5 f8-nmax7 f8-iq4xs f8-iq3s f8-iq3s-ub1024 q8-iq3s f8-ctl-2
+QUEUE_COMPLETE f8-ctl-1 f8-gopt f8-dkvf8 f8-dq4k f8-nmax5 f8-nmax7 f8-ctl-2

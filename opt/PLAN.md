@@ -69,10 +69,6 @@
 | `f8-dq4k` | `dflash-Q4_K.gguf` | 119.89 | 196.13 | 23.88 | 27.12 | 2.86 / 2.87 | 3473.7 | 3523.3 | 101.0 | 23602 | 26.12 | REJECT (noise) |
 | `f8-nmax5` | `n_max=5` | 112.83 | **202.92** | **23.81** | **26.80** | 2.68 / 3.00 | 3489.4 | **3527.9** | **99.2** | 23622 | 26.15 | verify greedy |
 | `f8-nmax7` | `n_max=7` | **125.85** | 182.21 | 24.15 | 27.16 | 3.02 / 3.04 | 3433.2 | 3520.8 | 102.3 | 23624 | 26.16 | verify greedy |
-| `f8-iq4xs` | `UD-IQ4_XS` (lossy) | 123.90 | 204.08 | 24.32 | 27.43 | 3.00 / 3.11 | 3467.2 | 3494.8 | 104.5 | 23658 | 26.26 | REJECT (+0.44 ms step, +3s startup) |
-| **`f8-iq3s`** | **`GSQ-RCO-IQ3_S` (lossy)** | **127.13** | 193.11 | **22.43** | 27.85 | 2.84 / 2.98 | 3483.5 | **3527.1** | **93.1** | **19920** | 22.69 | **CANDIDATE (-6.1% c1 step, 19.45 GiB VRAM, 3.2s startup!)** |
-| `f8-iq3s-ub1024` | `IQ3_S` + `-ub 1024` | 122.42 | 180.46 | **22.33** | 28.29 | 2.72 / 2.86 | 3487.3 | 3508.8 | 96.4 | 20860 | 23.60 | REJECT (hurts c2 +0.44 ms, prefill -18) |
-| `q8-iq3s` | `IQ3_S` + `q8_0` KV | 115.53 | 183.92 | 22.75 | 28.87 | 2.62 / 2.80 | 3389.7 | 3474.6 | 99.4 | 20232 | 23.01 | REJECT (confirms `f8_e4m3` wins on IQ3_S too!) |
 | `f8-ctl-2` | `UD-Q4_K_XL`, `n_max=6`, `-bs`, `f8_e4m3`, `786K` | 121.92 | **202.59** | 23.93 | 27.18 | 2.91 / 2.96 | **3497.9** | 3526.1 | 100.5 | 23622 | 26.15 | control |
 | `f8-nmax5` (gp) | `n_max=5`, `GREEDY_MEDIAN=124.20` | 117.84 | 196.67 | **23.62** | **26.62** | 2.77 / 3.04 | **3516.6** | **3528.4** | 101.9 | 23622 | 26.15 | 6/6 exact vs f8-ctl-1; fastest c2! |
 | `f8-ctl-1` (gp) | `n_max=6`, `GREEDY_MEDIAN=127.13` | **126.84** | 194.99 | 23.89 | 27.03 | 3.03 / 2.97 | 3504.5 | 3527.6 | 102.9 | 23622 | 26.15 | balanced base |
@@ -80,16 +76,9 @@
 | **`f8-gopt` (gp)** | **`+ GRAPH_OPT=1`, `GREEDY_MEDIAN=128.00`** | *(ext 300K)* | *(ext 300K)* | **23.76–23.86** | *(ext 300K)* | 3.04 / 2.87 | 3459.9 | 3518.7 | 104.5 | 23630 | 29.89 | **ACCEPT (+0.7% greedy, 6/6 prompts win, 6/6 exact!)** |
 | `q40-ub1024` (gp) | `q4_0` KV + `-ub 1024`, `GREEDY=140.80`* | 116.78 | 191.82 | 24.26 | 27.50 | 2.83 / 3.12 | **3553.8** | 3526.2 | 105.1 | 22350 | 24.79 | *0/6 exact vs f8 (diverged char 1!) — lossy KV |
 | **`f8-nmax7-gopt` (gp)** | **`UD-Q4_K_XL`, `n_max=7`, `-bs`, `f8`, `GRAPH_OPT=1`** | 118.91 | 190.16 | 24.02 | 27.59 | 2.83 / 2.91 | 3446.1 | 3523.2 | 101.9 | 23630 | 26.16 | **GREEDY=129.78 (fastest c1 Q4_K_XL; 6/6 exact vs f8-ctl-1)** |
-| `f8-iq3s-nmax4` (gp) | `IQ3_S`, `n_max=4`, `-bs`, `f8`, `786K` | 115.98 | 176.24 | **21.00** | 27.69 | 2.43 / 2.59 | 3498.5 | 3522.0 | 95.4 | 19914 | 22.74 | GREEDY=130.04 |
-| `f8-iq3s-nmax5` (gp) | `IQ3_S`, `n_max=5`, `-bs`, `f8`, `786K` | 118.50 | 189.78 | 21.82 | 27.92 | 2.58 / 2.83 | 3498.8 | 3520.6 | 96.7 | 19918 | 22.68 | GREEDY=133.25 |
-| **`f8-iq3s-nmax6-gopt` (gp)** | **`IQ3_S`, `n_max=6`, `-bs`, `f8`, `GRAPH_OPT=1`** | **124.79** | **200.09** | **22.55** | 28.51 | 2.80 / 3.05 | 3453.9 | 3515.9 | 97.4 | **19910** | 22.67 | **GREEDY=134.94 (fastest overall c1! lossy quant; 3.86 GiB headroom)** |
-| `f8-iq3s-nmax7-gopt` (gp) | `IQ3_S`, `n_max=7`, `-bs`, `f8`, `GRAPH_OPT=1` | 125.47 | 180.90 | 23.17 | 28.47 | 2.90 / 2.82 | 3426.1 | 3515.6 | 100.4 | 19930 | 22.70 | GREEDY=133.83 |
-| `f8-iq3s-nmax8` (gp) | `IQ3_S`, `n_max=8`, `-bs`, `f8`, `786K` | 104.00 | 185.86 | 27.10 | 29.69 | 2.81 / 2.96 | 3507.1 | 3522.8 | **92.2** | 19926 | 22.81 | REJECT (+3.93 ms cliff!) |
-| `f8-iq3s-ub2048` (gp) | `IQ3_S` + `-ub 2048` | 122.18 | 158.59 | 22.45 | 28.27 | 2.73 / 2.64 | 3395.6 | 3313.9 | 99.5 | 22718 | 25.37 | REJECT (-202 tok/s prefill 32K!) |
-| `q4-iq3s` (gp) | `IQ3_S` + `q4_0` KV | 118.09 | 177.02 | 22.72 | 28.67 | 2.67 / 2.75 | 3504.3 | 3487.5 | 99.6 | **17712** | 20.41 | REJECT (slower than `f8` on IQ3_S) |
 
 ## Plateau Note (2026-12-25)
-Three+ consecutive micro-levers (`GGML_CUDA_PDL`, `GGML_CUDA_MMQ_PREC=q4/q8`, `GGML_CUDA_CUBLAS_COMPUTE_TYPE=f16`, `GGML_CUDA_CACHE_OVERLAP`, `LLAMA_SHARE_COMPUTE_BUFFERS`, `--poll 0/100`, `--prio 2`, `dflash-Q4_K`, `--no-spec-draft-backend-sampling`) landed inside ±0.1 ms noise. Remaining gap on `UD-Q4_K_XL` (`23.81 ms` vs `18.52 ms` BW floor = **77.8% of measured copy BW**) requires custom `llama.cpp` CUDA kernel work (MMQ M=7..8 dequant/GEMV tiling, fused DFlash selector) or a smaller quant (`GSQ-RCO-IQ3_S`, already at `22.55 ms` / `134.94 tok/s` greedy, **lossy**). User instructed **avoid q4 KV for now** (excludes `q4_0`, `iq4_nl`, `q8_0/q4_0`).
+Three+ consecutive micro-levers (`GGML_CUDA_PDL`, `GGML_CUDA_MMQ_PREC=q4/q8`, `GGML_CUDA_CUBLAS_COMPUTE_TYPE=f16`, `GGML_CUDA_CACHE_OVERLAP`, `LLAMA_SHARE_COMPUTE_BUFFERS`, `--poll 0/100`, `--prio 2`, `dflash-Q4_K`, `--no-spec-draft-backend-sampling`) landed inside ±0.1 ms noise. Remaining gap on `UD-Q4_K_XL` (`23.81 ms` vs `18.52 ms` BW floor = **77.8% of measured copy BW**) requires custom `llama.cpp` CUDA kernel work (MMQ M=7..8 dequant/GEMV tiling, fused DFlash selector) or a smaller quant. User instructed **avoid q4 KV for now** (excludes `q4_0`, `iq4_nl`, `q8_0/q4_0`).
 
 ## Qualification Checks (Phase 1)
 | Run | Change | c1 med | c2 agg | c1 step_ms | c2 step_ms | prefill 4K / 32K | VRAM MiB | Notes |
@@ -108,4 +97,3 @@ Three+ consecutive micro-levers (`GGML_CUDA_PDL`, `GGML_CUDA_MMQ_PREC=q4/q8`, `G
 
 ## Final Selected Winner
 - **Config:** [best-config.json](file:///home/sosiristseng/glimmer/opt/best-config.json) (`f8-nmax7-gopt`), deployed to `docker-compose.yml`, `.env.example`, and `.env` (`KV_POOL=786432`).
-- **Alternate unsoaked lossy option:** `f8-iq3s-nmax6-gopt` (`GSQ-RCO-IQ3_S`, `134.94 tok/s` greedy, `22.55 ms` c1 step, `28.51 ms` c2 step, `19.44 GiB` VRAM, `3.2 s` startup) — NOT long-context soaked.

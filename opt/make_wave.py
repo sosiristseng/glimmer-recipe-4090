@@ -86,17 +86,6 @@ if __name__ == "__main__":
 
     # Models & draft variants (labelled trades)
     write_cfg(f"{tag}-draft-q4k", replace_flag(base, "--spec-draft-model", "/models/dflash-Muse-Glimmer-1.5-30B-Q4_K.gguf"))
-    write_cfg(f"{tag}-iq4xs", replace_flag(base, "--model", "/models/Muse-Glimmer-1.5-30B-UD-IQ4_XS.gguf"))
-
-    # IQ3_S variants (lossy quant trade; token_embd is 2.69 GB BF16!)
-    iq3 = replace_flag(base, "--model", "/models/Muse-Glimmer-1.5-30B-GSQ-RCO-IQ3_S.gguf")
-    write_cfg(f"{tag}-iq3s", iq3)
-    write_cfg(f"{tag}-iq3s-786k", replace_flag(iq3, "-c", "786432"))
-    write_cfg(f"{tag}-iq3s-embdcpu-786k", replace_flag(iq3, "-c", "786432") + ["-ot", r"token_embd\.weight=CPU"])
-    write_cfg(f"{tag}-iq3s-embdcpu-786k-ub1024", replace_flag(replace_flag(iq3, "-c", "786432"), "-ub", "1024") + ["-ot", r"token_embd\.weight=CPU"])
-    write_cfg(f"{tag}-iq3s-embdcpu-786k-ub2048", replace_flag(replace_flag(iq3, "-c", "786432"), "-ub", "2048") + ["-ot", r"token_embd\.weight=CPU"])
-    write_cfg(f"{tag}-iq3s-q40-786k-ub2048", replace_flag(replace_flag(replace_flag(replace_flag(iq3, "--cache-type-k", "q4_0"), "--cache-type-v", "q4_0"), "-c", "786432"), "-ub", "2048"))
-    write_cfg(f"{tag}-iq3s-q40-embdcpu-786k-ub2048", replace_flag(replace_flag(replace_flag(replace_flag(iq3, "--cache-type-k", "q4_0"), "--cache-type-v", "q4_0"), "-c", "786432"), "-ub", "2048") + ["-ot", r"token_embd\.weight=CPU"])
 
     # Embedding offload test on UD-Q4_K_XL
     write_cfg(f"{tag}-embdcpu", base + ["-ot", r"token_embd\.weight=CPU"])
