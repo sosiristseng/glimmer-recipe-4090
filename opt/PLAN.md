@@ -70,4 +70,18 @@
   - `s3-352k-b1024` (`3 × 360,448`): `c3_short` `eval_agg=219.60`, `sum_tps=266.17`, `step=36.72 ms`; `c3_long` (`3 × 11,070` tok) `markers=[True, True, True]`; `peak=23,548 MiB`, `after=23,570 MiB`, `min_free=585 MiB` (after `563 MiB` free).
   - **`s3-384k-b512` (live compose, `c3-live-s3-384k-b512.json`):** `c3_short` `eval_agg=218.97` (`255.34` on probe run), `sum_tps=265.40`, `step=36.83 ms`, `len=3.215`; `c3_long` (`3 × 11,070` tok) `wall=13.90 s`, `markers=[True, True, True]`; `before=23,312 MiB / 821 MiB free`, **`peak=23,414 MiB / min_free=719 MiB`**, `after=23,414 MiB / 719 MiB free` — **PASS (`>500 MiB`, +219 MiB margin)**.
 - **Active live config (`docker-compose.yml`, `.env.example`, `.env`, `README.md`, `best-config.json`):** `iq4xs-nouni-s3-384k-b512` (`SLOTS=3`, `CONTEXT_LENGTH=1179648`, `393,216`/slot, `--no-kv-unified`, `-b 512 -ub 512`, `N_DRAFT=7`).
-- **Not verified:** Full `3 × 393K` simultaneous needle soak was not run (tested up to `3 × 11K` concurrent prefill + decode). Note also `c3` with `N_DRAFT=7` has verify batch `3 × 8 = 24` (`step ≈ 35.8–36.8 ms`); `N_DRAFT=6` (`3 × 7 = 21`) may be faster at `c3` if re-swept later.
+- **Not verified:** Full `3 × 393K` simultaneous needle soak was not run (tested up to `3 × 11K` concurrent prefill + decode).
+
+### `N_DRAFT` Recheck on `SLOTS=3` (`ndraft-s3-sweep.log`, `probe_ndraft_s3.py`, `temp=0.0`, 384 tok, zero LAN interference `total=18` on all 8 runs)
+| `N_DRAFT` | `c1/c2/c3` batch | `c1` tok/s (`step`) | `c2_eval` (`step`) | `c3_eval` / `sum` (`step`) | Peak VRAM / Min Free | Greedy vs `7` |
+|---:|---|---:|---:|---:|---:|---:|
+| 3 | 4 / 8 / 12 | 112.19 (`23.38 ms`) | 183.90 (`27.94 ms`) | 219.41 / 230.09 (`33.65 ms`) | 23,458 / 675 MiB | 0/6 |
+| 4 | 5 / 10 / 15 | 118.88 (`23.81 ms`) | 182.74 (`30.00 ms`) | 224.01 / 241.54 (`34.06 ms`) | 23,484 / 649 MiB | 6/6 |
+| 5 | 6 / 12 / 18 | 123.93 (`23.99 ms`) | 193.40 (`30.28 ms`) | 244.00 / 263.86 (`34.14 ms`) | 23,494 / 639 MiB | 6/6 |
+| 6 | 7 / 14 / 21 | 126.94 (`24.08 ms`) | 195.48 (`30.72 ms`) | 231.62 / 266.62 (`35.75 ms`) | 23,474 / 659 MiB | 6/6 |
+| **7 (ctl1)** | **8 / 16 / 24** | **128.56** (`24.21 ms`) | 191.66 (`30.95 ms`) | **247.28 / 276.66** (`36.36 ms`) | **23,498 / 635 MiB** | **6/6** |
+| **7 (ctl2)** | **8 / 16 / 24** | **127.78** (`24.26 ms`) | **198.07** (`31.25 ms`) | **247.59 / 281.70** (`36.01 ms`) | **23,498 / 635 MiB** | **6/6** |
+| 8 | 9 / 18 / 27 | 116.01 (**`26.26 ms`**) | 187.14 (`31.71 ms`) | 209.31 / 235.64 (**`42.44 ms`**) | 23,506 / 627 MiB | 0/6 |
+| 9 | 10 / 20 / 30 | 115.83 (**`26.38 ms`**) | 186.48 (`32.16 ms`) | 202.24 / 232.74 (**`43.24 ms`**) | 23,510 / 623 MiB | 0/6 |
+
+- **Verdict:** **Keep `N_DRAFT=7`** (no config change). `N_DRAFT=7` (`c1=8`, `c2=16`, `c3=24`) sits right below **both** CUDA kernel cliffs: `c1` `8 → 9` (`+2.0 ms`, `−9.2%`) and `c3` **`24 → 27` (`+6.1–6.4 ms`, `−15.4% c3_eval / −16.4% c3_sum`)**, beating every other value on `c1` and `c3`. (`c2` avg `194.87` is within 0.3% of `6`'s `195.48`.)

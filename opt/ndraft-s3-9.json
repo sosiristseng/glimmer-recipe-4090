@@ -1,0 +1,273 @@
+{
+  "n_draft": 9,
+  "max_tokens": 384,
+  "c1_tps_med": 115.83,
+  "c1_step_ms_med": 26.82,
+  "c1_mean_len_med": 3.101,
+  "c1_acc_med": 0.2315,
+  "c2_eval_med": 186.48,
+  "c2_sum_med": 198.45,
+  "c2_wall_med": 177.69,
+  "c2_step_ms_med": 32.37,
+  "c2_mean_len_med": 3.069,
+  "c2_acc_med": 0.2275,
+  "c2_eval_all": [
+    186.48,
+    170.49,
+    198.45
+  ],
+  "c3_eval_med": 202.24,
+  "c3_sum_med": 232.74,
+  "c3_wall_med": 193.11,
+  "c3_step_ms_med": 44.02,
+  "c3_mean_len_med": 3.417,
+  "c3_acc_med": 0.2645,
+  "c3_eval_all": [
+    208.51,
+    195.97
+  ],
+  "c3_sum_all": [
+    234.97,
+    230.5
+  ],
+  "c3_wall_all": [
+    198.49,
+    187.73
+  ],
+  "c3_step_all": [
+    43.99,
+    45.08,
+    47.46,
+    39.93,
+    42.29,
+    44.05
+  ],
+  "c1": [
+    {
+      "tokens": 384,
+      "tps": 116.78,
+      "pred_ms": 3279.7,
+      "wall_s": 3.395,
+      "draft_n": 1112,
+      "draft_acc": 259,
+      "text": "We need to write Python implementation of LRU cache with O(1) get and put, with docstrings and tests.\n\nProbably need to provide code. Likely user wants implementation. Should be thorough.\n\nWe should provide class LRUCache.\n\nUse OrderedDict or doubly linked list + hash map. Best to implement manually with doubly linked list to show O(1) and not rely on OrderedDict? Could do both? Probably implement using OrderedDict is simplest and idiomatic, but many tutorials want manual doubly linked list. Which is better?\n\nProvide implementation using doubly linked list + dict for true O(1) and educational. Or use collections.OrderedDict.\n\nProbably provide manual implementation, with docstrings, type hints, tests using unittest or pytest.\n\nNeed to consider edge cases: capacity 0? Negative? get missing returns -1 (LeetCode style) or None? Need decide. Common LRU cache spec: get returns -1 if not present. Put updates. Could also support generic.\n\nBetter to design API: __init__(capacity: int), get(key) -> int? But generic? Use typing Any.\n\nLet's design:\n\nclass LRUCache:\n    \"\"\"\n    ...\n    \"\"\"\n\nUse internal _Node class.\n\nSentinel head and tail dummy nodes.\n\nMaintain dict: key -> Node\nMaintain head = most recently used? Or tail? Let's define: head sentinel -> MRU -> ... -> LRU -> tail sentinel. Or opposite. Choose consistent.\n\nImplement _remove(node), _add_to_front(node) (MRU).\n\nget: if key not in cache: return -1. Else move to front, return value.\n\nput: if key exists, update value, move to front. Else if len == capacity, evict LRU (tail.prev), remove from dict. Then add new node to front.\n\nAlso implement __len__, __contains__, __repr__ maybe,",
+      "prompt": 0,
+      "step_ms": 26.54,
+      "mean_len": 3.108,
+      "acc": 0.2329
+    },
+    {
+      "tokens": 384,
+      "tps": 123.7,
+      "pred_ms": 3096.3,
+      "wall_s": 3.221,
+      "draft_n": 1043,
+      "draft_acc": 266,
+      "text": "We need to explain, step by step, how TCP congestion control works, including slow start and fast recovery.\n\nWe need to produce explanation. Probably user wants detailed explanation. Should be step by step. Include slow start and fast recovery. Probably also include congestion avoidance, AIMD, cwnd, ssthresh, RTT, ACKs, duplicate ACKs, triple duplicate ACK, loss detection, timeout, etc.\n\nProbably need to be pedagogical. Possibly include diagrams? Textual.\n\nShould we consider modern TCP variants? Reno, Cubic, BBR? Probably focus on classic TCP Reno / NewReno. Mention slow start, congestion avoidance, fast retransmit, fast recovery.\n\nUser: \"Explain, step by step, how TCP congestion control works, including slow start and fast recovery.\"\n\nWe should structure answer: Introduction: problem congestion collapse, goal: maximize throughput without overwhelming network, sender doesn't know bottleneck, uses feedback.\n\nCore state variables: cwnd (congestion window), ssthresh (slow start threshold), rwnd (receiver window), flight size, etc.\n\nEffective window = min(cwnd, rwnd)\n\nStep 1: Initialization.\n\nStep 2: Slow Start phase.\n\nExplain exponential growth: cwnd += 1 per ACK, doubling per RTT. Why called slow? Actually exponential but starts small. Until ssthresh or loss.\n\nStep 3: Congestion Avoidance phase: linear growth, AIMD: Additive Increase, Multiplicative Decrease. cwnd += 1/cwnd per ACK => +1 per RTT.\n\nStep 4: Loss detection: Two types: timeout vs triple duplicate ACK.\n\nTimeout: severe, cwnd = 1 MSS, ssthresh = cwnd/2 (or flight/2), re-enter slow start.\n\nTriple duplicate ACK: Fast Retransmit + Fast Recovery.\n\nExplain fast retransmit: 3 dup ACKs => retrans",
+      "prompt": 1,
+      "step_ms": 26.72,
+      "mean_len": 3.314,
+      "acc": 0.255
+    },
+    {
+      "tokens": 384,
+      "tps": 104.98,
+      "pred_ms": 3648.2,
+      "wall_s": 3.773,
+      "draft_n": 1214,
+      "draft_acc": 245,
+      "text": "We need to write a short story about 600 words about a lighthouse keeper who finds a message in a bottle.\n\nWe need to produce about 600 words. Probably aim for 550-650 words. Need to count? Probably approximate. User says about 600 words. We should aim close. Let's draft story ~600 words. Need to be careful to count roughly.\n\nWe can write story. Probably 600 words is about 4-5 paragraphs? Actually 600 words is fairly long. Let's aim for ~600.\n\nWe need to ensure quality. Lighthouse keeper, finds message in a bottle.\n\nWe should write in first person? Third person? Either.\n\nLet's draft and count words approximately.\n\nWe need to produce final answer: story.\n\nProbably we should not include word count meta? Just story. Possibly title.\n\nLet's draft story, then count words manually approximate.\n\nDraft:\n\nTitle: The Bottle from Gull Rock\n\nElias Thorne had kept the light at Gull Rock for thirty-one years...\n\nLet's write full draft, then count.\n\nI'll write draft in analysis, count words.\n\nDraft attempt:\n\n\"For thirty-one years, Elias Thorne had kept the light at Gull Rock, and in all that time the sea had given him only three things: storms, silence, and the occasional dead gull washed up on the rocks below.\n\nHe was not a man who expected miracles. He was a man who expected the lamp to be trimmed, the lens to be polished, and the logbook to be filled in neat, unhurried handwriting. The lighthouse stood on a black basalt point, a mile from the nearest village, and its only company was the wind, the gulls, and the slow turning of the great Fresnel lens above him.\n\nOn the morning of October 14th, the sea was calm in a way that felt almost suspicious. The fog had lifted by dawn",
+      "prompt": 2,
+      "step_ms": 27.05,
+      "mean_len": 2.847,
+      "acc": 0.2018
+    },
+    {
+      "tokens": 384,
+      "tps": 109.95,
+      "pred_ms": 3483.4,
+      "wall_s": 3.611,
+      "draft_n": 1169,
+      "draft_acc": 251,
+      "text": "We need to compare B-trees and LSM-trees for a write-heavy database workload. Use a table and give a recommendation.\n\nWe need to produce answer. Probably straightforward. Should use table. Give recommendation.\n\nProbably need to discuss characteristics: structure, write path, read path, compaction, etc. Write amplification, read amplification, space amplification, latency, throughput, durability, etc.\n\nUser wants compare B-trees and LSM-trees for write-heavy database workload. Use a table and give recommendation.\n\nWe should provide thorough analysis. Possibly mention examples: B-tree: PostgreSQL, MySQL InnoDB, SQLite. LSM: RocksDB, LevelDB, Cassandra, HBase, ScyllaDB, etc.\n\nWrite-heavy: LSM generally better for sustained high write throughput, sequential writes, batching, memtable. B-tree better for point reads, random reads, low read latency, predictable latency, range scans, in-place updates.\n\nNeed to discuss tradeoffs: write amplification, read amplification, space amplification, compaction stalls, GC, etc.\n\nProbably also discuss hybrid? Recommendation: For write-heavy, choose LSM-tree, unless need strong read performance, low latency p99, complex queries, secondary indexes, transactions, etc. Then B-tree.\n\nMaybe discuss workload nuances: If write-heavy but also read-heavy point lookups? LSM with Bloom filters, block cache can mitigate.\n\nIf write-heavy with many updates to same keys? LSM tombstones.\n\nIf need durability? Both WAL.\n\nShould use table. Probably markdown table.\n\nColumns: Dimension | B-tree | LSM-tree\n\nRows: Data structure, Write path, Read path, Write throughput, Write amplification, Read amplification, Space amplification, Latency predictability, Range scans, Point lookups, Update / Delete handling, Compaction / Maintenance, Memory usage, Concurrency, Best for...\n\nMake table clear.\n\n",
+      "prompt": 3,
+      "step_ms": 26.82,
+      "mean_len": 2.956,
+      "acc": 0.2147
+    },
+    {
+      "tokens": 384,
+      "tps": 130.45,
+      "pred_ms": 2936.1,
+      "wall_s": 3.065,
+      "draft_n": 985,
+      "draft_acc": 272,
+      "text": "We need to write a bash script that backs up a directory to a timestamped tar.gz and keeps only the last 7 backups.\n\nProbably user wants script. Provide script. Should be robust. Possibly ask? No, just provide.\n\nWe should provide explanation? Probably just script with usage.\n\nMake script: #!/bin/bash, set -euo pipefail\n\nVariables: SOURCE_DIR=\"${1:-...}\" BACKUP_DIR=\"${2:-...}\" RETENTION=7\n\nCheck source exists, create backup dir.\n\nTimestamp: date +%Y%m%d_%H%M%S\n\nBackup file: backup_${timestamp}.tar.gz or ${basename}_...\n\nUse tar -czf \"$BACKUP_DIR/$BACKUP_FILE\" -C \"$(dirname \"$SOURCE_DIR\")\" \"$(basename \"$SOURCE_DIR\")\"\n\nThen prune: ls -1t \"$BACKUP_DIR\"/backup_*.tar.gz | tail -n +8 | xargs -r rm -v ??? Need careful.\n\nBetter: Use find? Or array sorted.\n\nSimpler robust pruning:\n\n# Keep only last 7\nmapfile -t backups < <(ls -1t \"$BACKUP_DIR\"/*.tar.gz 2>/dev/null || true)\nif (( ${#backups[@]} > RETENTION )); then\n  printf '%s\\n' \"${backups[@]:RETENTION}\" | xargs -r rm -v\nfi\n\nBut ls -1t sorts by modification time descending.\n\nAlternatively use find -printf ... sort.\n\nShould handle spaces? Use null delimiter? Simpler assume no spaces? Better handle.\n\nUse: find \"$BACKUP_DIR\" -maxdepth 1 -type f -name '*.tar.gz' -printf '%T@ %p\\n' | sort -nr | ...\n\nBut xargs -d '\\n' ?\n\nProbably provide clean version.\n\nAlso add logging.\n\nMake script executable chmod +x backup",
+      "prompt": 4,
+      "step_ms": 26.83,
+      "mean_len": 3.509,
+      "acc": 0.2761
+    },
+    {
+      "tokens": 384,
+      "tps": 114.88,
+      "pred_ms": 3333.8,
+      "wall_s": 3.452,
+      "draft_n": 1117,
+      "draft_acc": 257,
+      "text": "We need to respond to user request: Summarise the causes and consequences of the 1929 stock market crash in five paragraphs.\n\nWe need to produce exactly five paragraphs? Likely five paragraphs. Need to be careful: Paragraph separation by blank line. Must be exactly five paragraphs. Probably no title? Title might count as paragraph? Safer to just have five paragraphs of text, no heading, no bullet list. No extra intro like \"Here is...\" That would be extra paragraph. So output should be exactly five paragraphs.\n\nWe need to summarize causes and consequences of 1929 stock market crash.\n\nWe need to think about content: Causes: speculation, margin buying, easy credit, Federal Reserve low interest rates, overvaluation, buyouts, etc. Irrational exuberance, stock prices rising faster than earnings, public buying on margin 10% down, brokers loans, investment trusts, etc. Also underlying economic weaknesses: uneven wealth distribution, falling farm incomes, overproduction, corporate debt, etc. Trigger: Black Thursday Oct 24 1929, Black Tuesday Oct 29.\n\nConsequences: Immediate panic, loss of wealth, bank failures, credit contraction, deflation, Great Depression, unemployment, Hoover policies, Smoot-Hawley tariff, etc. Long-term: New Deal, FDIC, SEC, Glass-Steagall, Keynesian economics, etc.\n\nNeed five paragraphs. Structure:\n\nParagraph 1: Background / boom and causes part 1: speculation, margin.\nParagraph 2: Underlying economic vulnerabilities and trigger.\nParagraph 3: Immediate consequences: market collapse, wealth destruction, bank failures.\nParagraph 4: Wider economic consequences: Great Depression, unemployment, deflation, global.\nParagraph 5: Long-term political / institutional consequences: New Deal, reforms, lessons.\n\nMake sure exactly five paragraphs. Each paragraph should be multiple sentences. Probably 4",
+      "prompt": 5,
+      "step_ms": 26.86,
+      "mean_len": 3.094,
+      "acc": 0.2301
+    }
+  ],
+  "c2_streams": [
+    {
+      "tokens": 384,
+      "tps": 93.0,
+      "pred_ms": 4118.3,
+      "wall_s": 4.322,
+      "draft_n": 1174,
+      "draft_acc": 252,
+      "prompt": 0,
+      "step_ms": 31.57,
+      "mean_len": 2.944,
+      "acc": 0.2147
+    },
+    {
+      "tokens": 384,
+      "tps": 105.45,
+      "pred_ms": 3632.2,
+      "wall_s": 3.836,
+      "draft_n": 1011,
+      "draft_acc": 270,
+      "prompt": 1,
+      "step_ms": 32.33,
+      "mean_len": 3.418,
+      "acc": 0.2671
+    },
+    {
+      "tokens": 384,
+      "tps": 87.1,
+      "pred_ms": 4397.0,
+      "wall_s": 4.608,
+      "draft_n": 1200,
+      "draft_acc": 247,
+      "prompt": 2,
+      "step_ms": 32.98,
+      "mean_len": 2.88,
+      "acc": 0.2058
+    },
+    {
+      "tokens": 384,
+      "tps": 85.02,
+      "pred_ms": 4504.6,
+      "wall_s": 4.716,
+      "draft_n": 1251,
+      "draft_acc": 243,
+      "prompt": 3,
+      "step_ms": 32.41,
+      "mean_len": 2.763,
+      "acc": 0.1942
+    },
+    {
+      "tokens": 384,
+      "tps": 98.97,
+      "pred_ms": 3870.0,
+      "wall_s": 4.085,
+      "draft_n": 1082,
+      "draft_acc": 260,
+      "prompt": 4,
+      "step_ms": 32.19,
+      "mean_len": 3.194,
+      "acc": 0.2403
+    },
+    {
+      "tokens": 384,
+      "tps": 116.61,
+      "pred_ms": 3284.3,
+      "wall_s": 3.499,
+      "draft_n": 882,
+      "draft_acc": 282,
+      "prompt": 5,
+      "step_ms": 33.51,
+      "mean_len": 3.918,
+      "acc": 0.3197
+    }
+  ],
+  "c3_streams": [
+    {
+      "tokens": 384,
+      "tps": 93.17,
+      "pred_ms": 4110.7,
+      "wall_s": 4.389,
+      "draft_n": 841,
+      "draft_acc": 288,
+      "prompt": 0,
+      "step_ms": 43.99,
+      "mean_len": 4.109,
+      "acc": 0.3424
+    },
+    {
+      "tokens": 384,
+      "tps": 69.32,
+      "pred_ms": 5524.8,
+      "wall_s": 5.803,
+      "draft_n": 1103,
+      "draft_acc": 258,
+      "prompt": 1,
+      "step_ms": 45.08,
+      "mean_len": 3.133,
+      "acc": 0.2339
+    },
+    {
+      "tokens": 384,
+      "tps": 72.48,
+      "pred_ms": 5284.4,
+      "wall_s": 5.562,
+      "draft_n": 1002,
+      "draft_acc": 267,
+      "prompt": 2,
+      "step_ms": 47.46,
+      "mean_len": 3.449,
+      "acc": 0.2665
+    },
+    {
+      "tokens": 384,
+      "tps": 65.15,
+      "pred_ms": 5878.5,
+      "wall_s": 6.136,
+      "draft_n": 1325,
+      "draft_acc": 235,
+      "prompt": 3,
+      "step_ms": 39.93,
+      "mean_len": 2.608,
+      "acc": 0.1774
+    },
+    {
+      "tokens": 384,
+      "tps": 88.7,
+      "pred_ms": 4318.1,
+      "wall_s": 4.576,
+      "draft_n": 919,
+      "draft_acc": 280,
+      "prompt": 4,
+      "step_ms": 42.29,
+      "mean_len": 3.761,
+      "acc": 0.3047
+    },
+    {
+      "tokens": 384,
+      "tps": 76.65,
+      "pred_ms": 4997.0,
+      "wall_s": 5.255,
+      "draft_n": 1021,
+      "draft_acc": 268,
+      "prompt": 5,
+      "step_ms": 44.05,
+      "mean_len": 3.385,
+      "acc": 0.2625
+    }
+  ]
+}
