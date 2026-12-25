@@ -64,7 +64,7 @@ services:
       - "-b"
       - "2048"
       - "-ub"
-      - "1024"
+      - "512"
       - "--jinja"
       - "--parallel"
       - "${SLOTS:-2}"
